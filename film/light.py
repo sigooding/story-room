@@ -48,7 +48,7 @@ GLOWS = {
         "lamp": (0.312, 0.135, 0.032, 0.30),
     },
     "06_whale": {
-        "heart": (0.485, 0.470, 0.145, 1.00),
+        "heart": (0.485, 0.470, 0.105, 0.40),
     },
     "07_town": {
         "lighthouse": (0.886, 0.300, 0.028, 1.00),
@@ -105,9 +105,11 @@ def apply_glows(frame: Image.Image, plate_id: str, t: float, local: float, phase
         else:
             # a real flame: a little irregular, never strobing
             flick = 0.90 + 0.10 * math.sin(t * 7.1 + phase) + rng.uniform(-0.03, 0.03)
-        soft = 1.15 if r > 0.12 else 1.65
-        out = Image.alpha_composite(out, glow_layer(w, h, x, y, r, (255, 206, 112), strength * flick, softness=soft))
-        out = Image.alpha_composite(out, glow_layer(w, h, x, y, r * 0.34, (255, 246, 214), strength * flick * 0.5, softness=1.9))
+        soft = 2.4 if r > 0.12 else 1.65
+        gain = 1.0 if r <= 0.12 else 0.62
+        out = Image.alpha_composite(out, glow_layer(w, h, x, y, r, (255, 206, 112), strength * flick * gain, softness=soft))
+        core = strength * flick * (0.5 if r <= 0.12 else 0.20)
+        out = Image.alpha_composite(out, glow_layer(w, h, x, y, r * 0.34, (255, 246, 214), core, softness=1.9))
     return out
 
 

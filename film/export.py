@@ -161,7 +161,18 @@ def frames(preset: str, start=0.0, end=None, skip_existing=True, quiet=False):
     return d
 
 
-def encode(preset: str, frames_dir: str, audio: str | None, target: str, crf=17):
+# The stock is grainy, which is expensive to encode cleanly. A capped rate
+# keeps an archival master around 8-12 MB/min instead of 150 MB/min.
+BITRATE = {
+    "master": "14000k",
+    "hd": "16000k",
+    "square": "9000k",
+    "vertical": "9000k",
+    "pal": "6000k",
+}
+
+
+def encode(preset: str, frames_dir: str, audio: str | None, target: str, crf=20):
     from engine.ffmpeg import ffmpeg_path
 
     ff = ffmpeg_path()
@@ -169,6 +180,8 @@ def encode(preset: str, frames_dir: str, audio: str | None, target: str, crf=17)
     if audio:
         cmd += ["-i", audio]
     cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "slow",
+            "-maxrate", BITRATE.get(preset, "10000k"),
+            "-bufsize", "24000k",
             "-crf", str(crf), "-tune", "grain", "-movflags", "+faststart"]
     if audio:
         cmd += ["-c:a", "aac", "-b:a", "192k", "-shortest"]

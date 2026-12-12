@@ -111,9 +111,9 @@
   <p class="sub">a light is handed on, and lost, and answered</p>
 
   <div class="stage">
-    <video id="v" controls playsinline preload="metadata" poster="">
-      <source src="out/the_lantern_keeper_master.mp4" type="video/mp4">
-      <source src="out/the_lantern_keeper_hd.mp4" type="video/mp4">
+    <video id="v" controls playsinline preload="auto" poster="/out/poster.jpg">
+      <source src="/out/the_lantern_keeper_web.mp4" type="video/mp4">
+      <source src="/out/the_lantern_keeper_master.mp4" type="video/mp4">
     </video>
     <div class="missing" id="missing">
       <div>
@@ -133,11 +133,13 @@
   </dl>
 
   <div class="exports" id="exports">
-    <a href="out/the_lantern_keeper_master.mp4" download>master 4:3 · 1280×960</a>
-    <a href="out/the_lantern_keeper_hd.mp4" download>hd 16:9 · 1920×1080</a>
-    <a href="out/the_lantern_keeper_square.mp4" download>square · 1080×1080</a>
-    <a href="out/the_lantern_keeper_vertical.mp4" download>vertical · 1080×1920</a>
-    <a href="out/the_lantern_keeper_pal.mp4" download>pal · 720×576</a>
+    <a href="/out/the_lantern_keeper_master.mp4" download>master 4:3 · 1280×960</a>
+    <a href="/out/the_lantern_keeper_web.mp4" download>web copy · 1280×960</a>
+    <a href="/out/the_lantern_keeper_hd.mp4" download>hd 16:9 · 1920×1080</a>
+    <a href="/out/the_lantern_keeper_square.mp4" download>square · 1080×1080</a>
+    <a href="/out/the_lantern_keeper_vertical.mp4" download>vertical · 1080×1920</a>
+    <a href="/out/the_lantern_keeper_pal.mp4" download>pal · 720×576</a>
+    <a href="/out/soundtrack.wav" download>score · wav</a>
   </div>
 
   <p class="note">
@@ -167,11 +169,34 @@
     } else {
       missing.style.display = 'none';
       v.style.display = 'block';
-      v.poster = '';
     }
   }
   v.addEventListener('loadedmetadata', probe);
   v.addEventListener('error', probe);
-  setTimeout(probe, 1500);
+  setTimeout(probe, 2000);
+
+  // the render is long; show how much is safely playable, and be honest
+  // about what is still being written while the master encodes
+  const status = document.createElement('div');
+  status.className = 'note';
+  document.querySelector('.exports').after(status);
+
+  function fmt(s) { const m = Math.floor(s / 60); return m + ':' + String(Math.floor(s % 60)).padStart(2, '0'); }
+
+  function tick() {
+    if (!v.error) {
+      const buf = v.buffered;
+      let end = 0;
+      for (let i = 0; i < buf.length; i++) end = Math.max(end, buf.end(i));
+      const dur = isFinite(v.duration) ? v.duration : 131.5;
+      status.textContent = v.readyState > 0
+        ? `ready · ${fmt(Math.min(end, dur))} of ${fmt(dur)} buffered · 24 fps · stereo`
+        : 'loading the print…';
+    }
+  }
+  v.addEventListener('progress', tick);
+  v.addEventListener('timeupdate', tick);
+  v.addEventListener('canplay', tick);
+  tick();
 </script>
 </html>
