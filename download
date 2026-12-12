@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+artifacts/
+test-results/
+playwright-report/
+*.log
+.DS_Store
