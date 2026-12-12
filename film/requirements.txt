@@ -1,0 +1,5 @@
+# Rendering and export for THE LANTERN KEEPER.
+# Install:  python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+pillow>=10.4
+numpy>=1.26
+imageio-ffmpeg>=0.5

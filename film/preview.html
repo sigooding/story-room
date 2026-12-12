@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE LANTERN KEEPER — 1974</title>
+<style>
+  :root {
+    --paper: #eed6aa;
+    --cream: #f6e8c6;
+    --teal: #14343c;
+    --deep: #0d2229;
+    --gold: #e29e3a;
+    --butter: #f3c460;
+    --rust: #ba5c2c;
+    --ink: #1a2220;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #f6dfae 0%, #e9cb97 45%, #d9b57f 100%);
+    color: var(--ink);
+    font-family: ui-monospace, "Special Elite", "Courier New", monospace;
+    display: grid;
+    place-items: center;
+    padding: 32px 18px 48px;
+  }
+  .programme {
+    width: min(1040px, 100%);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow:
+      0 0 0 6px var(--paper),
+      0 0 0 8px var(--ink),
+      14px 18px 0 rgba(26, 34, 32, .18);
+    padding: 30px clamp(18px, 4vw, 44px) 34px;
+    position: relative;
+    overflow: hidden;
+  }
+  .programme::after {
+    content: "";
+    position: absolute; inset: 0;
+    pointer-events: none;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(26,34,32,.035) 0 1px, transparent 1px 3px),
+      radial-gradient(circle at 30% 20%, rgba(186,92,44,.10), transparent 60%);
+    mix-blend-mode: multiply;
+  }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 3px double var(--ink); padding-bottom: 12px; }
+  .kicker { letter-spacing: .32em; text-transform: uppercase; font-size: 11px; }
+  .title {
+    font-family: "Shrikhand", "Cooper Black", Georgia, serif;
+    font-size: clamp(38px, 7vw, 76px);
+    line-height: .86;
+    margin: 18px 0 6px;
+    color: var(--cream);
+    -webkit-text-stroke: 2px var(--ink);
+    text-shadow: 5px 6px 0 var(--rust);
+    letter-spacing: .01em;
+  }
+  .sub { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #5c4326; }
+  .stage {
+    margin: 22px 0 10px;
+    background: var(--deep);
+    border: 3px solid var(--ink);
+    box-shadow: inset 0 0 60px rgba(0,0,0,.55);
+    position: relative;
+    aspect-ratio: 4 / 3;
+  }
+  video { display: block; width: 100%; height: 100%; background: #000; }
+  .missing {
+    position: absolute; inset: 0; display: none; place-items: center;
+    text-align: center; color: var(--cream); font-size: 14px; line-height: 1.7;
+    padding: 24px;
+  }
+  .missing code { background: rgba(246,232,198,.12); padding: 2px 6px; border-radius: 2px; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 22px; margin: 18px 0 0; font-size: 12px; }
+  .meta div { display: flex; flex-direction: column; gap: 3px; }
+  .meta dt { letter-spacing: .22em; text-transform: uppercase; font-size: 9.5px; color: #6b5030; }
+  .meta dd { margin: 0; }
+  .exports { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .exports a {
+    font: inherit; font-size: 12px; text-decoration: none;
+    color: var(--cream); background: var(--teal);
+    border: 2px solid var(--ink); padding: 9px 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .exports a:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); background: #1d4a54; }
+  .exports a[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  footer { margin-top: 26px; border-top: 3px double var(--ink); padding-top: 12px; font-size: 11px; color: #5c4326; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .marks { position: absolute; width: 26px; height: 26px; border: 2px solid var(--rust); }
+  .m1 { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
+  .m2 { top: 12px; right: 12px; border-left: 0; border-bottom: 0; }
+  .m3 { bottom: 12px; left: 12px; border-right: 0; border-top: 0; }
+  .m4 { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
+  .note { font-size: 11.5px; line-height: 1.75; color: #5c4326; margin-top: 14px; max-width: 70ch; }
+</style>
+
+<div class="programme">
+  <span class="marks m1"></span><span class="marks m2"></span>
+  <span class="marks m3"></span><span class="marks m4"></span>
+
+  <header>
+    <span class="kicker">a lantern pictures short</span>
+    <span class="kicker">in eight drawings</span>
+  </header>
+
+  <h1 class="title">THE LANTERN<br>KEEPER</h1>
+  <p class="sub">a light is handed on, and lost, and answered</p>
+
+  <div class="stage">
+    <video id="v" controls playsinline preload="metadata" poster="">
+      <source src="out/the_lantern_keeper_master.mp4" type="video/mp4">
+      <source src="out/the_lantern_keeper_hd.mp4" type="video/mp4">
+    </video>
+    <div class="missing" id="missing">
+      <div>
+        No film here yet.<br>
+        Render it with <code>python export.py</code> from this folder.
+      </div>
+    </div>
+  </div>
+
+  <dl class="meta">
+    <div><dt>running time</dt><dd>2 min 12 s</dd></div>
+    <div><dt>ratio</dt><dd>4 : 3</dd></div>
+    <div><dt>speed</dt><dd>24 fps</dd></div>
+    <div><dt>sound</dt><dd>stereo, synthetic</dd></div>
+    <div><dt>stock</dt><dd>screen-print on paper</dd></div>
+    <div><dt>cut</dt><dd>18 drawings + 2 cards</dd></div>
+  </dl>
+
+  <div class="exports" id="exports">
+    <a href="out/the_lantern_keeper_master.mp4" download>master 4:3 · 1280×960</a>
+    <a href="out/the_lantern_keeper_hd.mp4" download>hd 16:9 · 1920×1080</a>
+    <a href="out/the_lantern_keeper_square.mp4" download>square · 1080×1080</a>
+    <a href="out/the_lantern_keeper_vertical.mp4" download>vertical · 1080×1920</a>
+    <a href="out/the_lantern_keeper_pal.mp4" download>pal · 720×576</a>
+  </div>
+
+  <p class="note">
+    The picture is cut from illustrated plates on a rostrum camera: flat
+    screen-printed inks, warm halftone, three misregistered colour passes, and a
+    little gate hair. Light, weather, titles and score are generated frame by
+    frame.
+  </p>
+
+  <footer>
+    <span>the lantern keeper · mmxxvi</span>
+    <span>a lantern pictures production</span>
+  </footer>
+</div>
+
+<script>
+  const v = document.getElementById('v');
+  const missing = document.getElementById('missing');
+  const links = document.querySelectorAll('#exports a');
+
+  function probe() {
+    const ok = v.readyState > 0 && !v.error;
+    if (!ok) {
+      missing.style.display = 'grid';
+      v.style.display = 'none';
+      links.forEach(a => a.setAttribute('aria-disabled', 'true'));
+    } else {
+      missing.style.display = 'none';
+      v.style.display = 'block';
+      v.poster = '';
+    }
+  }
+  v.addEventListener('loadedmetadata', probe);
+  v.addEventListener('error', probe);
+  setTimeout(probe, 1500);
+</script>
+</html>

@@ -1,0 +1,7 @@
+# rendered output — regenerate with: python export.py
+out/
+.tools/
+
+# local python for rendering, not part of the film
+__pycache__/
+*.pyc
