@@ -17,7 +17,8 @@ titles and score are generated frame by frame.
 
 | file | what |
 | --- | --- |
-| `out/the_lantern_keeper_master.mp4` | 1280×960 WPA 4:3 master |
+| `out/the_lantern_keeper_master.mp4` | 1280×960 WPA 4:3 master (≈13 Mbps) |
+| `out/the_lantern_keeper_web.mp4` | lighter streaming copy, same picture |
 | `out/the_lantern_keeper_hd.mp4` | 1920×1080 (opened to 16:9, re-composed) |
 | `out/the_lantern_keeper_square.mp4` | 1080×1080 for social |
 | `out/the_lantern_keeper_vertical.mp4` | 1080×1920 for phones |
@@ -43,37 +44,42 @@ python export.py --preset pal
 # a few frames, or a contact sheet
 python export.py --stills 12,48,96
 python export.py --contact
+
+# a lighter copy of the master for the preview page
+python make_web.py
 ```
 
 Frames are cached per preset under `out/frames/`, so a re-encode after a tweak
-skips work it has already done. `--clean` deletes the frames once the MP4 exists.
+skips work it has already done. `--clean` deletes the frames once the MP4
+exists. A full 4:3 render is about 3,200 frames at roughly 1 fps in this
+sandbox; the HD re-composition is slower still.
 
 ## The cut
 
+131.5 seconds, 24 fps, 1280×960, screen-printed on paper.
+
 | # | plate | shot | seconds |
 | --- | --- | --- | --- |
-| — | title card | *THE LANTERN KEEPER* | 9.0 |
+| — | title card | *THE LANTERN KEEPER*, built beat by beat | 9.0 |
 | 01 | `09_bedroom` | the boy asleep, lantern on the nightstand | 7.0 |
-| 02 | `09_bedroom` | pan to the round window: a beam finds him | 4.5 |
+| 02 | `09_bedroom` | pan to the round window — a beam finds him | 4.5 |
 | 03 | `01_cliff` | the handover on the headland | 7.0 |
 | 04 | `01_cliff` | the old man alone against the sun | 5.5 |
 | 05 | `02_lantern` | his hand on the bail — "and it kept him" | 5.0 |
 | 06 | `10_lighthouse` | two hundred and six steps, twice a night | 7.0 |
-| 07 | `11_beam` | the lens room, the ship far out | 7.0 |
-| 08 | `12_ship` | the boat in the beam | 6.0 |
-| 09 | `04_storm` | the squall, lightning, rain | 6.5 |
-| 10 | `04_storm` | the wind takes the lantern | 4.5 |
-| 11 | `05_dark` | the lighthouse dark, "the dark came up like water" | 7.0 |
+| 07 | `11_beam` | the lens room; the ship far out | 7.0 |
+| 08 | `12_ship` | the boat in the beam — "the sea came for the boat" | 6.0 |
+| 09 | `04_storm` | the squall: rain, wind, lightning | 6.5 |
+| 10 | `04_storm` | the wind takes the lantern out of his hand | 4.5 |
+| 11 | `05_dark` | the tower unlit — "the dark came up like water" | 7.0 |
 | 12 | `05_dark` | "nobody saw it go out" | 3.5 |
-| 13 | `06_whale` | the whale surfaces with the light inside it | 8.0 |
+| 13 | `06_whale` | the whale surfaces, the light inside it | 8.0 |
 | 14 | `06_whale` | embers off the water | 5.5 |
-| 15 | `07_town` | every lit window on the coast | 8.0 |
+| 15 | `07_town` | every window on the coast lights | 8.0 |
 | 16 | `07_town` | "learned his name" | 4.0 |
-| 17 | `08_dawn` | first light | 9.0 |
+| 17 | `08_dawn` | first light, a slow pull back | 9.0 |
 | 18 | `08_dawn` | "he never kept it alone" | 5.5 |
 | — | end card | *for the ones who keep the light* | 12.0 |
-
-Total 131.5 s.
 
 ## How it is made
 
@@ -138,3 +144,7 @@ moves and captions live in `shots.py`; glow positions in `light.py`.
 - **Not a 1974 artefact.** No claim that any of this is a real archival print;
   the grain and misregistration are effects, and the end card states the
   production plainly.
+- **Non-4:3 deliveries are mounted, not re-shot.** 16:9, square and vertical
+  put the 4:3 picture on a bled ink matte (vertical adds a programme slug).
+  Cropping the art to fill 16:9 turned the plates to mush at these camera
+  heights, so the honest choice was to keep the framing intact.

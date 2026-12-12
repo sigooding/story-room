@@ -106,13 +106,16 @@ def camera_frame(src: str, cam, u: float) -> Image.Image:
         ax = cam[3] if len(cam) > 3 else 0.5
         ay = cam[4] if len(cam) > 4 else 0.5
 
+    # z is relative to "cover the frame". z > 1 pushes in; z < 1 pulls back
+    # and reveals more of the sheet, down to the full plate.
     cover = max(pw / W, ph / H)
     base_scale = cover * z
     cw, ch = W / base_scale, H / base_scale
-    # never ask for more than the sheet can give
     cw = min(cw, pw)
     ch = min(ch, ph)
     cx, cy = ax * pw, ay * ph
+    cw = min(cw, pw)
+    ch = min(ch, ph)
     x0 = min(max(0, cx - cw / 2), pw - cw)
     y0 = min(max(0, cy - ch / 2), ph - ch)
     box = (x0, y0, x0 + cw, y0 + ch)

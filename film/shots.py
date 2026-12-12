@@ -67,12 +67,12 @@ SHOTS = [
 
     # --- 6. THE ANSWER ---------------------------------------------------
     dict(id="s13", src="06_whale", dur=8.0,
-         camera=("push", 1.02, 1.08, 0.50, 0.50),
-         fx=dict(glow=True, embers=(0.12, 0.50, 0.94, 0.86), glitter=(0.62, 0.86, 0.45)),
-         caption="Something remembered the light."),
+         camera=("pull", 1.30, 0.86, 0.50, 0.50),
+         fx=dict(glow=True, embers=(0.12, 0.62, 0.94, 0.92), glitter=(0.62, 0.86, 0.45)),
+         caption="Something remembered the light.", fade_in=0.45),
     dict(id="s14", src="06_whale", dur=5.5,
-         camera=("pull", 1.10, 1.02, 0.50, 0.50),
-         fx=dict(glow=True, embers=(0.20, 0.48, 0.80, 0.70)),
+         camera=("push", 0.90, 1.02, 0.50, 0.52),
+         fx=dict(glow=True, embers=(0.20, 0.58, 0.80, 0.88)),
          caption=None),
 
     # --- 7. THE ANSWERING TOWN ------------------------------------------

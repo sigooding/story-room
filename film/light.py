@@ -48,7 +48,8 @@ GLOWS = {
         "lamp": (0.312, 0.135, 0.032, 0.30),
     },
     "06_whale": {
-        "heart": (0.485, 0.470, 0.105, 0.40),
+        # the warm patch inside the whale, read off the plate's own grid
+        "heart": (0.458, 0.530, 0.090, 0.34),
     },
     "07_town": {
         "lighthouse": (0.886, 0.300, 0.028, 1.00),
