@@ -25,18 +25,30 @@ RNG = np.random.default_rng(1974)
 # ---------------------------------------------------------------------------
 
 def env(n: int, a: float, d: float, s: float, r: float, dur: float) -> np.ndarray:
-    """ADSR over a note of ``dur`` seconds."""
-    a_n = max(1, int(a * SR))
-    d_n = max(1, int(d * SR))
-    r_n = max(1, int(r * SR))
-    s_n = max(1, int((dur - a - d - r) * SR))
-    out = np.concatenate([
+    """ADSR over ``n`` samples, with the segments clamped to the note length.
+
+    Previously a long attack/decay/release could exceed the note, the sustain
+    segment collapsed to one sample and the voice decayed to nothing — which is
+    why the pads drained away between shots.
+    """
+    n = max(1, int(n))
+    a_n = max(1, int(min(a, dur * 0.4) * SR))
+    d_n = max(1, int(min(d, dur * 0.25) * SR))
+    r_n = max(1, int(min(max(r, 0.04), dur * 0.5) * SR))
+    a_n = min(a_n, n)
+    d_n = min(d_n, n - a_n) if n - a_n > 0 else 0
+    r_n = min(r_n, max(0, n - a_n - d_n))
+    s_n = max(0, n - a_n - d_n - r_n)
+    parts = [
         np.linspace(0, 1, a_n, endpoint=False),
-        np.linspace(1, s, d_n, endpoint=False),
+        np.linspace(1, s, d_n, endpoint=False) if d_n else np.zeros(0),
         np.full(s_n, s),
-        np.linspace(s, 0, r_n),
-    ])
-    return out[:n] if len(out) >= n else np.pad(out, (0, n - len(out)))
+        np.linspace(s, 0, r_n, endpoint=False) if r_n else np.zeros(0),
+    ]
+    out = np.concatenate(parts)
+    if len(out) < n:
+        out = np.pad(out, (0, n - len(out)), mode="edge")
+    return out[:n]
 
 
 def place(buf: np.ndarray, x: np.ndarray, at: float, gain=1.0, pan=0.0):
@@ -84,7 +96,7 @@ def pad(buf, t0, dur, chord, gain=0.10, bright=0.5, pan=0.0, detune=5.0):
     k = max(1, int(SR / (900 + 2600 * bright)))
     kernel = np.ones(k) / k
     mix = np.convolve(mix, kernel, mode="same")
-    e = env(n, dur * 0.35, dur * 0.2, 0.8, dur * 0.45, dur)
+    e = env(n, dur * 0.22, dur * 0.18, 0.88, dur * 0.18, dur)
     place(buf, mix * e * gain / max(1, len(chord)), t0, 1.0, pan)
 
 
@@ -224,13 +236,16 @@ def build(duration: float | None = None, beds=()) -> np.ndarray:
 
     T = TITLE_DUR
     # --- title: a warm open fifth, sunlight through dust
-    pad(buf, 0.4, 9.0, ["D3", "A3", "D4", "F#4"], gain=0.30, bright=0.55, pan=-0.2)
+    pad(buf, 0.4, 9.0, ["D3", "A3", "D4", "F#4"], gain=0.24, bright=0.55, pan=-0.2)
     for i, nm in enumerate(["D4", "F#4", "A4", "D5"]):
         celesta(buf, 1.4 + i * 0.9, nm, gain=0.045, pan=0.3 - 0.2 * i)
     lead(buf, 4.2, 4.4, "A4", gain=0.075, breath=0.55)
 
     # --- s01/s02: the window, the town out there that is not ours
-    pad(buf, T + 0.2, 12.0, ["D3", "A3", "F4"], gain=0.30, bright=0.30, pan=0.15)
+    # the title chord is handed over, not dropped: a sustained bed carries the
+    # cold open (pads are quiet per-voice, so this reads as a held low chord)
+    pad(buf, 4.6, 13.4, ["D3", "A3", "D4"], gain=0.52, bright=0.24, pan=0.0)
+    pad(buf, T + 0.2, 12.0, ["D3", "A3", "F4"], gain=0.26, bright=0.26, pan=0.15)
     bass(buf, T + 0.5, 7.6, "D2", gain=0.16)
     for i, nm in enumerate(["D5", "C5", "A4", "F4"]):
         celesta(buf, T + 1.8 + i * 1.7, nm, gain=0.035, pan=(-0.4) ** i * 0.5)
@@ -251,8 +266,8 @@ def build(duration: float | None = None, beds=()) -> np.ndarray:
         celesta(buf, T + 25.2 + i * 1.15, nm, gain=0.026, pan=0.15)
 
     # --- s07/s08 mother: the saddest, simplest thing in the film
-    pad(buf, T + 35.0, 13.0, ["F2", "C3", "A3"], gain=0.33, bright=0.18, pan=-0.25)
-    lead(buf, T + 36.4, 11.2, "C4", gain=0.078, breath=0.62, vib=0.0026, pan=0.0)
+    pad(buf, T + 35.0, 13.0, ["F2", "C3", "A3"], gain=0.25, bright=0.18, pan=-0.25)
+    lead(buf, T + 36.4, 11.2, "C4", gain=0.060, breath=0.62, vib=0.0026, pan=0.0)
     for i, nm in enumerate(["F4", "A4", "C5", "A4", "F4"]):
         celesta(buf, T + 37.0 + i * 2.0, nm, gain=0.028, pan=0.35 - 0.15 * i)
 
@@ -263,7 +278,7 @@ def build(duration: float | None = None, beds=()) -> np.ndarray:
         celesta(buf, T + 48.0 + i * 1.2, ["Db4", "E4", "Ab4"][i % 3], gain=0.020, pan=0.0)
 
     # --- s11/s12 barn: work music, muted and hopeful
-    pad(buf, T + 59.0, 14.0, ["G2", "D3", "G3"], gain=0.30, bright=0.30, pan=-0.1)
+    pad(buf, T + 59.0, 14.0, ["G2", "D3", "G3"], gain=0.22, bright=0.28, pan=-0.1)
     bass(buf, T + 59.2, 6.0, "G1", gain=0.16)
     bass(buf, T + 65.2, 6.0, "F1", gain=0.15)
     for i in range(10):
@@ -294,17 +309,17 @@ def build(duration: float | None = None, beds=()) -> np.ndarray:
     # --- s20-s22 the answer: four porch lights, four small chimes
     for i, nm in enumerate(["A4", "C#5", "E5", "A5"]):
         celesta(buf, T + 110.0 + i * 3.0, nm, gain=0.055, pan=-0.4 + 0.28 * i, dur=2.8)
-    pad(buf, T + 109.8, 10.0, ["A2", "E3", "A3", "C#4", "E4"], gain=0.34, bright=0.40, pan=0.0)
-    bass(buf, T + 110.0, 9.6, "A1", gain=0.16)
+    pad(buf, T + 109.8, 10.0, ["A2", "E3", "A3", "C#4", "E4"], gain=0.26, bright=0.40, pan=0.0)
+    bass(buf, T + 110.0, 9.6, "A1", gain=0.14)
 
     # --- s23: the signal again, but this time we mean it
     seam_static(buf, T + 119.6, 1.6, gain=0.05)
     pad(buf, T + 120.0, 4.0, ["F2", "C3", "A3"], gain=0.28, bright=0.28, pan=0.1)
 
     # --- s24 the door: the close
-    pad(buf, T + 124.0, 10.0, ["D3", "A3", "F#4", "D5"], gain=0.34, bright=0.34, pan=0.0)
-    lead(buf, T + 126.0, 7.0, "A4", gain=0.080, breath=0.5, vib=0.0045)
-    bass(buf, T + 124.5, 9.0, "D2", gain=0.17)
+    pad(buf, T + 124.0, 10.0, ["D3", "A3", "F#4", "D5"], gain=0.26, bright=0.30, pan=0.0)
+    lead(buf, T + 128.6, 4.0, "A4", gain=0.052, breath=0.5, vib=0.0045)
+    bass(buf, T + 124.5, 9.0, "D2", gain=0.14)
 
     # --- end card: one lamp, one held chord, then out
     pad(buf, T + 133.0, 12.0, ["D3", "A3", "D4", "F#4", "A4"], gain=0.38, bright=0.30, pan=0.0)

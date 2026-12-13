@@ -131,6 +131,9 @@ printer. `end_card` is one lamp on a black field, and the line that closes it.
   are four celesta chimes rising A–C#–E–A.
 - **Wear** — tape wow and flutter, gate clicks on every cut, hiss, projector hum,
   an optical top-end roll-off, and a 2.6 s fade to nothing.
+- **Level** — the bed runs through a slow upward-only AGC (max +9.5 dB) so a
+  sparse pad never sits 15 dB under the next shot, then ducks under the voice.
+  Delivered mix: mean −21.5 dBFS, peak −0.4 dBFS, narration ~8 dB over the bed.
 
 **Narration.** A registered voice reads ten voice-over beats. Each take is
 trimmed, levelled, and passed through a 1974 radio chain: band-limited to

@@ -102,7 +102,8 @@ falling.
 octaves of animated grain, sub-pixel gate weave, photochemical flicker, dust and
 the occasional gate hair, then a warm-toe/cool-shoulder lab push.
 
-**Score.** Detuned pads, a breathy flute lead, a celesta, a sine bass, tape wow,
+**Score.** Detuned pads held on a real sustain, a breathy flute lead, a celesta,
+a sine bass, tape wow,
 gate clicks on the cuts, and the occupation itself as a 57 Hz carrier with a
 nine-second seam every eleven minutes.
 
