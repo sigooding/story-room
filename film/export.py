@@ -138,27 +138,100 @@ def render_frame(t: float, size=None) -> Image.Image:
     return mount(out, size) if size else out
 
 
-def frames(preset: str, start=0.0, end=None, skip_existing=True, quiet=False):
+def _mem_workers() -> int:
+    """How many render workers the machine's RAM can hold."""
+    try:
+        pages = os.sysconf("SC_PHYS_PAGES")
+        size = os.sysconf("SC_PAGE_SIZE")
+        gb = pages * size / (1024 ** 3)
+    except (ValueError, OSError, AttributeError):
+        return 2
+    return max(1, int(gb / 0.7))
+
+
+def _render_one(job) -> int:
+    """Worker entry point: render a single frame index to disk."""
+    i, t, w, h, path = job
+    img = render_frame(t, (w, h))
+    tmp = path + ".part"
+    img.save(tmp, format="PNG", compress_level=1)
+    os.replace(tmp, path)          # atomic, so an interrupted run leaves no stubs
+    return i
+
+
+def frames(preset: str, start=0.0, end=None, skip_existing=True, quiet=False,
+           workers=0):
+    """Render the cut to PNGs. Frames are independent, so several processes
+    can share the work; PIL/NumPy release the GIL poorly, hence processes."""
     label, (w, h) = configure(preset)
     d = os.path.join(OUT, "frames", f"{preset}_{w}x{h}")
     os.makedirs(d, exist_ok=True)
     fps = film.FPS
     a = int(round(start * fps))
     b = int(round((end if end is not None else DURATION) * fps))
-    t0 = time.time()
-    done = 0
+
+    todo = []
     for i in range(a, b):
         p = os.path.join(d, f"f{i:05d}.png")
         if skip_existing and os.path.exists(p):
             continue
-        img = render_frame(i / fps, (w, h))
-        img.save(p)
-        done += 1
-        if not quiet and done % 24 == 0:
-            el = time.time() - t0
-            rate = done / max(1e-6, el)
-            print(f"  [{preset} {w}x{h}] {i-a}/{b-a}  {rate:.2f} fps  eta {(b-a-done)/max(0.01,rate):.0f}s", flush=True)
-    return d
+        todo.append((i, i / fps, w, h, p))
+
+    total = len(todo)
+    t0 = time.time()
+    done = 0
+    if not todo:
+        return d
+
+    # Each worker builds its own print pass and plate cache, so memory is the
+    # real limit, not just cores: allow roughly 700 MB per worker.
+    n = workers if workers > 0 else min(os.cpu_count() or 1, _mem_workers(), 8)
+    n = max(1, min(n, total))
+    if n == 1:
+        for job in todo:
+            _render_one(job)
+            done += 1
+            if not quiet and done % 24 == 0:
+                el = time.time() - t0
+                rate = done / max(1e-6, el)
+                print(f"  [{preset} {w}x{h}] {done}/{total}  {rate:.2f} fps  "
+                      f"eta {(total - done) / max(0.01, rate):.0f}s", flush=True)
+        return d
+
+    import multiprocessing as mp
+
+    # fork shares the already-built print pass and plate cache copy-on-write,
+    # which is far cheaper than spawn re-importing and re-building per worker.
+    methods = mp.get_all_start_methods()
+    ctx = mp.get_context("fork" if "fork" in methods else "spawn")
+
+    try:
+        with ctx.Pool(n) as pool:
+            for _ in pool.imap_unordered(_render_one, todo, chunksize=2):
+                done += 1
+                if not quiet and done % 24 == 0:
+                    el = time.time() - t0
+                    rate = done / max(1e-6, el)
+                    print(f"  [{preset} {w}x{h}] {done}/{total}  {rate:.2f} fps  "
+                          f"{n} workers  eta {(total - done) / max(0.01, rate):.0f}s",
+                          flush=True)
+        return d
+    except (OSError, RuntimeError, ImportError) as exc:
+        # A pool can fail where processes are restricted. Never lose the run:
+        # finish serially, picking up whatever the workers already wrote.
+        print(f"  parallel render unavailable ({exc}); finishing serially",
+              flush=True)
+        for job in todo:
+            if os.path.exists(job[4]):
+                continue
+            _render_one(job)
+            done += 1
+            if not quiet and done % 24 == 0:
+                el = time.time() - t0
+                rate = done / max(1e-6, el)
+                print(f"  [{preset} {w}x{h}] {done}/{total}  {rate:.2f} fps  "
+                      f"eta {(total - done) / max(0.01, rate):.0f}s", flush=True)
+        return d
 
 
 # The stock is grainy, which is expensive to encode cleanly. A capped rate
@@ -174,21 +247,63 @@ BITRATE = {
 }
 
 
-def encode(preset: str, frames_dir: str, audio: str | None, target: str, crf=None):
-    from engine.ffmpeg import ffmpeg_path
+def video_args(encoder: str, preset: str, crf) -> list[str]:
+    """Encoder settings. Hardware encoders have their own quality scales, so
+    the preset's CRF is translated to the matching constant-quality knob."""
+    q = crf if crf is not None else CRF.get(preset, 20)
+    rate = ["-maxrate", BITRATE.get(preset, "10000k"), "-bufsize", "24000k"]
 
-    ff = ffmpeg_path()
-    cmd = [ff, "-y", "-framerate", str(film.FPS), "-i", os.path.join(frames_dir, "f%05d.png")]
+    if encoder == "libx264":
+        # -tune grain keeps the halftone and print dust from smearing.
+        return ["-c:v", "libx264", "-preset", "slow", "-crf", str(q),
+                "-tune", "grain", *rate]
+    if encoder == "h264_nvenc":
+        return ["-c:v", "h264_nvenc", "-preset", "p6", "-tune", "hq",
+                "-rc", "vbr", "-cq", str(q), "-b:v", "0", "-spatial_aq", "1",
+                "-temporal_aq", "1", *rate]
+    if encoder == "h264_qsv":
+        return ["-c:v", "h264_qsv", "-preset", "slow", "-global_quality", str(q),
+                "-look_ahead", "1", *rate]
+    if encoder == "h264_amf":
+        return ["-c:v", "h264_amf", "-quality", "quality", "-rc", "cqp",
+                "-qp_i", str(q), "-qp_p", str(q), *rate]
+    if encoder == "h264_videotoolbox":
+        return ["-c:v", "h264_videotoolbox", "-q:v", str(max(1, 100 - q * 3)),
+                *rate]
+    if encoder == "h264_vaapi":
+        return ["-vf", "format=nv12,hwupload", "-c:v", "h264_vaapi",
+                "-qp", str(q), *rate]
+    return ["-c:v", encoder, "-crf", str(q), *rate]
+
+
+def encode(preset: str, frames_dir: str, audio: str | None, target: str,
+           crf=None, encoder="auto", start=0.0, end=None):
+    from engine import ffmpeg as ff
+
+    chosen = ff.resolve_encoder(encoder)
+    cmd = [ff.ffmpeg_path(), "-y"]
+    if chosen == "h264_vaapi":
+        cmd += ["-vaapi_device", ff.vaapi_device() or "/dev/dri/renderD128"]
+    # A partial render must encode that same range; the PNG sequence starts at
+    # f00000, so trim back to it and take exactly the frames that exist.
+    a = int(round(start * film.FPS))
+    cmd += ["-framerate", str(film.FPS), "-start_number", str(a),
+            "-i", os.path.join(frames_dir, "f%05d.png")]
     if audio:
+        if start or end is not None:
+            # seek the score to the same window so picture and sound agree
+            cmd += ["-ss", f"{start:.3f}"]
         cmd += ["-i", audio]
-    cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "slow",
-            "-maxrate", BITRATE.get(preset, "10000k"),
-            "-bufsize", "24000k",
-            "-crf", str(crf if crf is not None else CRF.get(preset, 20)),
-            "-tune", "grain", "-movflags", "+faststart"]
+    # -frames:v / -t are output options: they must follow every input.
+    if end is not None:
+        n = int(round(end * film.FPS)) - a
+        cmd += ["-frames:v", str(n), "-t", f"{(end - start):.3f}"]
+    cmd += ["-pix_fmt", "yuv420p", *video_args(chosen, preset, crf),
+            "-movflags", "+faststart"]
     if audio:
         cmd += ["-c:a", "aac", "-b:a", "192k", "-shortest"]
     cmd += [target]
+    print(f"  encoding with {ff.describe(chosen)}", flush=True)
     subprocess.run(cmd, check=True)
 
 
@@ -218,10 +333,32 @@ def main(argv=None):
     ap.add_argument("--end", type=float, default=None)
     ap.add_argument("--crf", type=int, default=None,
                     help="override the preset's default quality")
+    ap.add_argument("--encoder", default="auto",
+                    help="auto (GPU if usable) | cpu | nvenc | qsv | amf | vaapi | "
+                         "videotoolbox — or the full ffmpeg name")
+    ap.add_argument("--workers", type=int, default=0,
+                    help="parallel render processes (default: memory allows)")
+    ap.add_argument("--encoders", action="store_true",
+                    help="list the encoders this machine can use, then exit")
     ap.add_argument("--clean", action="store_true", help="delete frames after encoding")
     args = ap.parse_args(argv)
 
     os.makedirs(OUT, exist_ok=True)
+
+    if args.encoders:
+        from engine import ffmpeg as ffs
+
+        built = ffs.available_encoders()
+        usable = ffs.usable_encoders()
+        print(f"ffmpeg: {ffs.ffmpeg_path()}\n")
+        print("GPU encoders:")
+        for e in ffs.HARDWARE:
+            state = "usable" if e in usable else ("no driver/device" if e in built else "not built")
+            print(f"  {e:<20} {ffs.describe(e):<30} {state}")
+        print(f"\ndefault encode: {ffs.describe(ffs.resolve_encoder(args.encoder))}")
+        cpu = os.cpu_count() or 1
+        print(f"render workers: {args.workers or min(cpu, _mem_workers(), 8)} of {cpu} cores")
+        return
 
     if args.stills:
         label, size = configure(args.preset)
@@ -247,9 +384,17 @@ def main(argv=None):
         soundtrack.write(audio, DURATION, film.FPS)
         print("score:", audio)
 
-    fd = frames(args.preset, args.start, args.end)
+    fd = frames(args.preset, args.start, args.end, workers=args.workers)
+    # A partial render must not overwrite the full delivery.
+    partial = bool(args.start or args.end is not None)
     target = out_path(args.preset)
-    encode(args.preset, fd, audio, target, crf=args.crf)
+    if partial:
+        stem, ext = os.path.splitext(target)
+        a = int(round(args.start * film.FPS))
+        b = int(round((args.end or DURATION) * film.FPS))
+        target = f"{stem}_{a}-{b}{ext}"
+    encode(args.preset, fd, audio, target, crf=args.crf, encoder=args.encoder,
+           start=args.start, end=args.end)
     print("wrote", target)
     if args.clean:
         shutil.rmtree(fd, ignore_errors=True)

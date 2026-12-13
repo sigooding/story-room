@@ -51,8 +51,36 @@ python make_web.py
 
 Frames are cached per preset under `out/frames/`, so a re-encode after a tweak
 skips work it has already done. `--clean` deletes the frames once the MP4
-exists. A full 4:3 render is about 3,200 frames at roughly 1 fps in this
-sandbox; the HD re-composition is slower still.
+exists. A full 4:3 render is about 3,200 frames; at roughly 1 fps on one core
+it takes about an hour.
+
+### Using the GPU
+
+The drawing itself is CPU work (Pillow and NumPy), but two things speed up a
+render a lot:
+
+```bash
+python export.py --encoders          # what can this machine do?
+python export.py --preset master     # GPU encode if there is one, else x264
+python export.py --encoder nvenc     # pin a GPU encoder
+python export.py --encoder cpu       # pin libx264
+python export.py --workers 4         # render frames in parallel
+```
+
+`--encoder auto` (the default) probes for NVENC, Quick Sync, AMF, VAAPI and
+VideoToolbox by running a real one-frame test encode, so a compiled-in encoder
+with no driver behind it falls back to `libx264` instead of failing halfway
+through. Each encoder gets the constant-quality setting that matches its own
+scale, and the per-preset bitrate cap still applies so the master does not
+balloon. `STORY_ROOM_ENCODER=nvenc` sets it for a whole shell.
+
+Frames render in parallel processes by default, as many as the machine's RAM
+allows (roughly 700 MB each); `--workers 1` forces a serial run. Rendering is
+deterministic, so `--workers 8` produces a byte-identical cut to `--workers 1`.
+
+Note the GPU only accelerates the **encode**, not the drawing. Going from
+1 fps to 30 fps would mean moving the print pass to a shader or
+`cupy`/`torch` — a much larger change than swapping the encoder.
 
 ## The cut
 

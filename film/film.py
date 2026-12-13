@@ -220,7 +220,7 @@ def render_shot(shot: dict, u: float, t_global: float) -> Image.Image:
         a *= 0.15 + 0.85 * ease(remain / 0.22)
     # and the very first frames come up from black unless the shot declares
     # its own fade; a cut that lands on a fade_in gets no second dip
-    if local < 0.14:
+    if fi <= 0 and local < 0.14:
         a *= 0.35 + 0.65 * ease(local / 0.14)
     if a < 0.999:
         ink = Image.new("RGBA", (W, H), (*INK, 255))
