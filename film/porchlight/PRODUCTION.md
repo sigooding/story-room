@@ -89,12 +89,18 @@ Titles and cards carry 21.5 s; the scenes carry 133 s.
 checked for identity: avocado walls, mustard light, rust accents, heavy ink.
 `art/plate_01_window` and `art/plate_02_porch_rain` were generated from the
 supplied reference frame (`art/ref_window_illustration.jpg`); the closing plate
-(`art/plate_03_door.jpg`) *is* the second supplied frame, re-printed and moved.
+(`art/plate_03_door.png`) is a drawn redraw of the second supplied frame
+(`art/plate_03_door_ref.jpg`), re-printed and reframed so the doorway keeps the
+near-black surround that made the original strong.
 
 **Rostrum camera.** `phfilm.camera_frame` treats each plate as a sheet: a slow
 push, a pull, a lateral pan, or a nervous handheld drift for the scenes where
 June is losing her grip on the room. Every move is eased; every frame also gets
-a 0.35 px lens soften so the art breathes like photographed cel.
+a 0.35 px lens soften so the art breathes like photographed cel. A camera z of
+1.0 is a true cover crop, so a close-up has to be asked for. (For the first cut
+it silently wasn't: the cover term was inverted and the plates were pre-scaled
+1.45x on top of it, so every shot was framed at about 45% of its drawing and
+heads, sills and doorjambs fell out of frame. Fixed in the correction pass.)
 
 **Light.** `atmos.py` owns the lamps: a bulb with a live filament and two
 deterministic dips a minute, a warm porch cone, the listener's cold hunting
@@ -149,14 +155,33 @@ closing doorway and the first frames of the epilogue).
 - **Limited animation, deliberately.** Figures move by camera, light and weather,
   not by cel replacement. No walk cycles, no lip-sync. That is the 70s TV
   convention being imitated, not a claim of character animation.
-- **Generated plates.** Identity is held by reference images and repeated
-  prompting; a few details drift between plates (the mother's cardigan pattern,
-  the kitchen's fridge). One plate (`10_courthouse`) came back with sign text
-  that doesn't match the script's sign; the caption carries the line instead.
-- **Two plates are not in the final cut.** `09_dawn` was made but the ending was
-  re-cut to close on the supplied doorway frame; it belongs in the feature.
+- **Generated plates, corrected.** Identity is held by reference images and
+  repeated prompting, so details drift between plates. A correction pass fixed
+  the faults that read as *errors* rather than drift, each by redrawing the
+  plate rather than patching it: the kitchen calendar said 1973 (now 1974, the
+  year on the card); the courthouse sign said VISITOR CHECK-IN (now the script's
+  COORDINATOR — CENSUS & ASSISTANCE) and carried a ghost silhouette behind the
+  desk; the barn jar was labelled BOLTS over a jar of screws (now masking tape,
+  SCREWS); the tower's padlock hung in mid-air beside its chain (now threaded);
+  the aerial's searchlight read as a comet (now anchored on the water tower);
+  the mother's wall had a bare strip behind the armchair (now papered); and the
+  window plate was the reference's two panes instead of three. The doorway — the
+  closing shot — was a *crop of a still*, upscaled and pushed, and is now a
+  drawn plate at the same near-black framing. Replaced plates live in
+  `art/retired/`; `corrections.py` records how each one was done. Remaining
+  drift (the mother's cardigan pattern, the kitchen fridge) is left alone.
+- **One plate is not in the final cut.** `09_dawn` was made but the ending was
+  re-cut to close on the doorway; it belongs in the feature.
 - **The feature does not exist.** Act structure and ~104-minute shape are
   documented in the screenplay; only the short is rendered.
+- **A second correction pass on the cut itself.** Beyond the plates, three
+  faults in the assembly were found by measuring frame brightness across every
+  cut rather than by watching: the cover term in `camera_frame` was inverted, so
+  every shot was framed at ~45% of its drawing; four shots opened through a
+  0.3–0.6 s fade *from black* where the film otherwise hard-cuts; and the
+  head-of-shot envelope started from its own zero on the cut frame itself,
+  putting a near-black frame at the head of every cut (three on two of them).
+  All three are fixed; the cut now measures clean at all 23 boundaries.
 - **This is not a 1974 artefact.** The grain, wobble and misregistration are
   generated. Nothing here claims to be an archival print.
 - **One voice.** All ten narration beats are a single registered voice; the

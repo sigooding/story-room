@@ -23,10 +23,11 @@ chain. Nothing is stock footage and nothing is a loop.
 | `PRODUCTION.md` | the production bible: idea, cut, picture, sound, honest limits |
 | `release/porchlight_master.mp4` | 1152×864 4:3 master with the soundtrack |
 | `release/porchlight_web.mp4` | 918×688 light copy, same cut |
-| `release/porchlight_soundtrack.mp3` | score + narration, 320 kbps |
+| `release/porchlight_soundtrack.mp3` | score + narration, 256 kbps |
 | `release/porchlight_contact.jpg` | contact sheet of the whole cut |
-| `release/stills/` | key frames at master size |
-| `art/` | the eleven plates and the two supplied reference frames |
+| `release/stills/` | key frames from the delivered master |
+| `index.html` + `serve.py` | the preview reel: a page over the web cut, with a range-capable static server (`python serve.py 8000`) |
+| `art/` | the eleven plates, the two supplied reference frames, and `art/retired/` (plates the correction pass replaced) |
 
 ## The cut
 

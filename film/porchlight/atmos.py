@@ -158,9 +158,22 @@ def searchlight_beams(frame: Image.Image, t: float, spec) -> Image.Image:
     return out
 
 
+def _glass_mask(mask) -> Image.Image:
+    """Turn a ``mask`` rectangle into a soft L image at delivery size."""
+    m = Image.new("L", (W, H), 0)
+    x0, y0, x1, y1 = mask
+    ImageDraw.Draw(m).rectangle([x0 * W, y0 * H, x1 * W, y1 * H], fill=255)
+    return m.filter(ImageFilter.GaussianBlur(max(2.0, W * 0.004)))
+
+
 def sweep_across(frame: Image.Image, t: float, band=(0.0, 0.22), period=17.0,
-                 colour=MUSTARD, strength=0.35, phase=0.0, thickness=0.35) -> Image.Image:
-    """A hard diagonal light band crossing the upper frame, like the ref plate."""
+                 colour=MUSTARD, strength=0.35, phase=0.0, thickness=0.35,
+                 mask=None) -> Image.Image:
+    """A hard diagonal light band crossing the upper frame, like the ref plate.
+
+    With ``mask`` (a normalised rectangle) the band is confined to it — the
+    glare lands on glass, not on the wall the window is set into.
+    """
     p = 0.5 + 0.5 * math.sin(t * math.tau / period + phase)
     x = -0.4 + 1.8 * p
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -170,7 +183,12 @@ def sweep_across(frame: Image.Image, t: float, band=(0.0, 0.22), period=17.0,
     pts = [(x * W, y0), (x * W + wband, y0), (x * W + wband, y1), (x * W, y1)]
     d.polygon(pts, fill=(*colour, int(255 * strength)))
     layer = layer.filter(ImageFilter.GaussianBlur(14))
-    return ImageChops.screen(frame, layer.convert("RGB"))
+    if mask is not None:
+        layer.putalpha(ImageChops.multiply(layer.getchannel("A"), _glass_mask(mask)))
+    # compositing before the screen matters: convert("RGB") would drop the alpha
+    # and paint the band everywhere, which is exactly how the glare got onto walls
+    flat = Image.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 255)), layer).convert("RGB")
+    return ImageChops.screen(frame, flat)
 
 
 def rotor_glints(frame: Image.Image, t: float, positions, colour=BONE, strength=0.5) -> Image.Image:

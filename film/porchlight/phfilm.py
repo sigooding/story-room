@@ -44,13 +44,22 @@ def set_size(w: int, h: int):
 
 
 def plate(name: str) -> Image.Image:
+    """The plate, upscaled so a 1.0 camera is a *cover* crop, not a zoom.
+
+    The camera used to be handed a plate that had already been scaled 1.45x, so
+    its "cover" calculation cropped to ~47% of the drawing and every shot in the
+    film was silently pre-zoomed about 2x: heads, sills and doorjambs fell out
+    of frame. The scale factor below is derived rather than guessed, so z=1.0
+    now means cover-of-the-output and nothing more.
+    """
     if name not in PLATE_CACHE:
         p = os.path.join(HERE, PLATES[name])
         im = Image.open(p).convert("RGB")
-        # 4:3 plates; upscale a little so any push stays sharp
-        k = max(W * 1.45 / im.width, H * 1.45 / im.height, 1.0)
+        # upscale only enough that a modest push still samples real pixels
+        k = max((W / im.width) * 1.06, (H / im.height) * 1.06, 1.0)
         if k > 1.0:
-            im = im.resize((int(im.width * k), int(im.height * k)), Image.LANCZOS)
+            im = im.resize((int(round(im.width * k)), int(round(im.height * k))),
+                           Image.LANCZOS)
         PLATE_CACHE[name] = im
     return PLATE_CACHE[name]
 
@@ -83,8 +92,11 @@ def camera_frame(src: str, cam, u: float, t: float) -> Image.Image:
     else:
         z = 1.0
 
-    cover = max(pw / W, ph / H)
-    scale = cover * z
+    # scale the plate up to *fill* the output, then crop. (This used to read
+    # max(pw/W, ph/H), which is the reciprocal: it cropped the plate down to
+    # roughly W*W/pw pixels and zoomed every shot in the film by ~1.5x on top of
+    # the old plate pre-scaling — about 2x in total.)
+    scale = max(W / pw, H / ph) * z
     cw, ch = W / scale, H / scale
     cw, ch = min(cw, pw), min(ch, ph)
     cx, cy = ax * pw, ay * ph
@@ -184,8 +196,10 @@ def render_shot(shot: dict, u: float, t_global: float, frame_no: int) -> Image.I
     # --- searchlights
     if "sweep" in fx:
         y0, y1, period, strength, phase = fx["sweep"]
+        # when the glare has somewhere to land (glass, a window), keep it there
         frame = atmos.sweep_across(frame, t_global, band=(y0, y1), period=period,
-                                   strength=strength, phase=phase, thickness=0.9)
+                                   strength=strength, phase=phase, thickness=0.9,
+                                   mask=fx.get("glare"))
     if "beams" in fx:
         frame = atmos.searchlight_beams(frame, t_global, fx["beams"])
 
@@ -229,12 +243,15 @@ def render_shot(shot: dict, u: float, t_global: float, frame_no: int) -> Image.I
     fi = shot.get("fade_in", 0.0)
     if fi > 0:
         a *= ease(local / fi)
-    # a splice, not a blink: the tail dips and the head comes up, but never to black
-    remain = dur - local
-    if remain < 0.16:
-        a *= 0.62 + 0.38 * ease(remain / 0.16)
-    if fi <= 0 and local < 0.10:
-        a *= 0.55 + 0.45 * ease(local / 0.10)
+    # The splice: the outgoing frame dips a touch and the incoming one comes up
+    # from the same dark key. Both ramps live inside a single frame's duration,
+    # so they read as texture, not as a hole. `local` is exactly 0.0 on a cut, so
+    # the head ramp has to start at 1.0 rather than at its own zero — otherwise
+    # the first frame of the shot renders at 0.70x and every cut opens on black.
+    if local <= 1e-6:
+        a *= 1.0
+    elif fi <= 0 and local < 0.042:
+        a *= 0.70 + 0.30 * ease(local / 0.042)
     if a < 0.999:
         frame = Image.blend(Image.new("RGB", (W, H), (8, 8, 7)), frame, max(0.0, a))
 
@@ -358,15 +375,16 @@ def title_card(u: float, t: float) -> Image.Image:
     if ramp(u, 0.36, 0.52) > 0.01:
         a = int(255 * ramp(u, 0.36, 0.52))
         it = text_layer("a Calloway County picture", "special-elite", max(12, int(H * 0.024)),
-                        CREAM, (W / 2, H * 0.505), tracking=3, alpha=a)
+                        CREAM, (W / 2, H * 0.470), tracking=3, alpha=a)
         img = Image.alpha_composite(img.convert("RGBA"), it).convert("RGB")
 
     if ramp(u, 0.56, 0.72) > 0.01:
-        a = int(170 * ramp(u, 0.56, 0.72))
+        # these used to sit on the dark road band at 170 alpha and read as dirt
+        a = int(232 * ramp(u, 0.56, 0.72))
         lines = ["1974", "16mm \u00b7 pushed one stop"]
         for i, l in enumerate(lines):
-            it = text_layer(l, "special-elite", max(10, int(H * 0.019)), BONE,
-                            (W / 2, H * (0.565 + 0.034 * i)), tracking=5, alpha=a)
+            it = text_layer(l, "special-elite", max(10, int(H * 0.021)), CREAM,
+                            (W * 0.735, H * (0.845 + 0.040 * i)), tracking=4, alpha=a)
             img = Image.alpha_composite(img.convert("RGBA"), it).convert("RGB")
 
     if u > 0.90:
@@ -414,8 +432,8 @@ def end_card(u: float, t: float) -> Image.Image:
 
     a3 = ease((u - 0.44) / 0.16)
     if a3 > 0.01:
-        it = text_layer("nine porches and a radio", "special-elite", max(11, int(H * 0.023)),
-                        BONE, (W / 2, H * 0.905), tracking=2, alpha=int(200 * a3))
+        it = text_layer("nine porches and a radio", "special-elite", max(11, int(H * 0.024)),
+                        CREAM, (W / 2, H * 0.900), tracking=2, alpha=int(235 * a3))
         img = Image.alpha_composite(img.convert("RGBA"), it).convert("RGB")
 
     a4 = ease((u - 0.66) / 0.10)

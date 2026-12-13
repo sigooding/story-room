@@ -17,9 +17,9 @@ END_DUR = 12.0
 
 # every plate and what it is
 PLATES = {
-    "window":   "art/plate_01_window.png",
+    "window":   "art/plate_01_window.png",      # three panes, room above and below
     "porch":    "art/plate_02_porch_rain.png",
-    "door":     "art/plate_03_door.jpg",       # the reference frame, used as the closing image
+    "door":     "art/plate_03_door.png",        # drawn as a plate; was a crop of a still
     "kitchen":  "art/plate_03_kitchen.png",
     "mother":   "art/plate_04_mother.png",
     "barn":     "art/plate_05_barn.png",
@@ -33,14 +33,18 @@ PLATES = {
 SHOTS = [
     # ---- cold open: the window ------------------------------------------
     dict(id="s01", src="window", dur=8.0,
-         camera=("push", 1.02, 1.09, 0.55, 0.50),
-         fx=dict(sweep=(0.0, 1.0, 15.0, 0.30, -0.6), rotors=[(0.66, 0.155, 0.075), (0.735, 0.30, 0.045)],
+         camera=("push", 1.00, 1.02, 0.53, 0.46),
+         fx=dict(sweep=(0.0, 0.95, 15.0, 0.30, -0.6),
+                 rotors=[(0.638, 0.245, 0.060), (0.688, 0.303, 0.038)],
+                 glare=(0.34, 0.10, 0.80, 0.90),
                  motes=(0.05, 0.10, 0.95, 0.90)),
-         caption=None, narration="n1", fade_in=1.2),
+         caption=None, narration="n1", fade_in=0.55),
 
     dict(id="s02", src="window", dur=4.5,
-         camera=("pan", 1.14, 0.72, 0.60, 0.52, 0.52),
-         fx=dict(sweep=(0.0, 1.0, 15.0, 0.30, -0.6), rotors=[(0.66, 0.155, 0.075), (0.735, 0.30, 0.045)]),
+         camera=("push", 1.02, 1.20, 0.63, 0.32),
+         fx=dict(sweep=(0.0, 0.95, 15.0, 0.30, -0.6),
+                 rotors=[(0.638, 0.245, 0.060), (0.688, 0.303, 0.038)],
+                 glare=(0.34, 0.10, 0.80, 0.90)),
          caption=None, narration="n2"),
 
     # ---- the porch: the rule --------------------------------------------
@@ -48,7 +52,7 @@ SHOTS = [
          camera=("push", 1.01, 1.06, 0.50, 0.52),
          fx=dict(rain=1.0, rain_region=(0.20, 0.0, 0.86, 0.80), bulb=(0.50, 0.20, 0.10, "spill"),
                  puddle=(0.34, 0.80, 0.70, 0.99, 0.7), motes=(0.30, 0.10, 0.75, 0.75)),
-         caption="A light on the porch meant the house was clean.", narration=None, fade_in=0.6),
+         caption="A light on the porch meant the house was clean.", narration=None),
 
     dict(id="s04", src="porch", dur=5.0,
          camera=("pull", 1.06, 1.0, 0.50, 0.46),
@@ -58,7 +62,7 @@ SHOTS = [
 
     # ---- the kitchen ----------------------------------------------------
     dict(id="s05", src="kitchen", dur=6.0,
-         camera=("push", 1.02, 1.07, 0.38, 0.48),
+         camera=("push", 1.02, 1.14, 0.44, 0.50),
          fx=dict(bulb=(0.555, 0.055, 0.045), motes=(0.10, 0.0, 0.95, 0.8)),
          caption="Nine porches is not a movement, Dorothy.", narration=None),
 
@@ -69,48 +73,47 @@ SHOTS = [
 
     # ---- the mother -----------------------------------------------------
     dict(id="s07", src="mother", dur=7.5,
-         camera=("push", 1.02, 1.10, 0.73, 0.55),
+         camera=("push", 1.05, 1.26, 0.60, 0.50),
          fx=dict(daylight=(0.55, 0.42, 0.30, 0.22), motes=(0.40, 0.10, 0.80, 0.90)),
          caption="It's a good day. Everyone's so helpful now.", narration=None),
 
     dict(id="s08", src="mother", dur=5.5,
-         camera=("static", 1.14, 0.34, 0.58),
+         camera=("static", 1.74, 0.70, 0.52),
          fx=dict(daylight=(0.55, 0.42, 0.30, 0.16)),
          caption="That's the Tone, Mom. — I know, honey. Isn't it nice.", narration=None),
 
     # ---- the census -----------------------------------------------------
     dict(id="s09", src="courthouse", dur=6.5,
-         camera=("push", 1.03, 1.12, 0.50, 0.55),
+         camera=("push", 1.06, 1.34, 0.48, 0.52),
          fx=dict(daylight=(0.62, 0.18, 0.46, 0.10)),
          caption="You'd be surprised what a help you could be to us.", narration=None),
 
     dict(id="s10", src="courthouse", dur=5.0,
-         camera=("static", 1.18, 0.52, 0.52),
+         camera=("static", 1.62, 0.44, 0.50),
          fx=dict(daylight=(0.62, 0.18, 0.46, 0.08)),
          caption="And who files you, Walt? — I'm already filed. It's wonderful.", narration=None),
 
     # ---- the barn -------------------------------------------------------
     dict(id="s11", src="barn", dur=6.0,
-         camera=("push", 1.04, 1.12, 0.32, 0.55),
+         camera=("push", 1.10, 1.30, 0.44, 0.58),
          fx=dict(bulb=(0.50, 0.13, 0.05), lamplight=(0.755, 0.55, 0.16, 0.35),
                  motes=(0.12, 0.05, 0.90, 0.80)),
-         caption="Forty watts. Maybe sixty if I don't care what happens to the tubes.", narration=None,
-         fade_in=0.5),
+         caption="Forty watts. Maybe sixty if I don't care what happens to the tubes.", narration=None),
 
     dict(id="s12", src="barn", dur=7.5,
-         camera=("hand", 1.16, 0.56, 0.55, 0.006),
+         camera=("hand", 1.38, 0.55, 0.56, 0.006),
          fx=dict(bulb=(0.50, 0.13, 0.05), lamplight=(0.755, 0.55, 0.16, 0.30)),
          caption="It stops for nine seconds every eleven minutes. And when it stops\u2014", narration=None),
 
     # ---- the tower ------------------------------------------------------
     dict(id="s13", src="tower", dur=6.0,
-         camera=("push", 1.02, 1.07, 0.52, 0.42),
+         camera=("push", 1.03, 1.12, 0.52, 0.44),
          fx=dict(rain=1.0, rain_region=(0.0, 0.0, 1.0, 1.0), beacon=(0.53, 0.065),
                  puddle=(0.30, 0.80, 0.75, 0.99, 0.5)),
-         caption=None, narration="n3", fade_in=0.6),
+         caption=None, narration="n3"),
 
     dict(id="s14", src="tower", dur=4.5,
-         camera=("static", 1.12, 0.20, 0.62),
+         camera=("static", 1.85, 0.665, 0.60),
          fx=dict(rain=0.9, beacon=(0.53, 0.065)),
          caption="CORRECTION DAY \u2014 SATURDAY. VOLUNTARY. EVERYONE.", narration=None),
 
@@ -131,7 +134,7 @@ SHOTS = [
          camera=("push", 1.0, 1.09, 0.50, 0.52),
          fx=dict(rain=0.5, rain_region=(0.0, 0.0, 1.0, 0.9), rotors=[(0.50, 0.53, 0.22)],
                  beam_cone=(0.50, 0.46, 0.22), exposure=(1.6, 4.2), misreg=(0.6, -0.5), grain=0.7),
-         caption=None, narration="n5", fade_in=0.5),
+         caption=None, narration="n5"),
 
     dict(id="s18", src="listener", dur=4.0,
          camera=("static", 1.14, 0.50, 0.48),
@@ -141,39 +144,41 @@ SHOTS = [
 
     # ---- the broadcast --------------------------------------------------
     dict(id="s19", src="window", dur=5.0,
-         camera=("hand", 1.10, 0.58, 0.52, 0.009),
-         fx=dict(sweep=(0.0, 1.0, 11.0, 0.42, 2.4), rotors=[(0.66, 0.155, 0.075), (0.735, 0.30, 0.045)],
+         camera=("hand", 1.035, 0.56, 0.50, 0.009),
+         fx=dict(sweep=(0.0, 0.95, 11.0, 0.42, 2.4),
+                 rotors=[(0.638, 0.245, 0.060), (0.688, 0.303, 0.038)],
+                 glare=(0.34, 0.10, 0.80, 0.90),
                  static=(1.6, 2.0, 0.35)),
          caption=None, narration="n6"),
 
     # the four porch lights answering, cut as four beats
     dict(id="s20", src="porches", dur=3.0,
-         camera=("push", 1.30, 1.38, 0.245, 0.705),
+         camera=("push", 1.72, 1.86, 0.245, 0.705),
          fx=dict(porches_glow=True, lights_on=(0.0, 1.2)),
-         caption=None, narration="n7", fade_in=0.3),
+         caption=None, narration="n7"),
 
     dict(id="s21", src="porches", dur=3.0,
-         camera=("push", 1.30, 1.38, 0.675, 0.660),
+         camera=("push", 1.76, 1.90, 0.675, 0.660),
          fx=dict(porches_glow=True),
          caption=None, narration=None),
 
     dict(id="s22", src="porches", dur=3.5,
-         camera=("push", 1.26, 1.34, 0.845, 0.690),
+         camera=("push", 1.70, 1.84, 0.845, 0.690),
          fx=dict(porches_glow=True),
          caption=None, narration=None),
 
     # ---- the door: the closing image ------------------------------------
     dict(id="s23", src="window", dur=4.0,
-         camera=("hand", 1.22, 0.62, 0.50, 0.012),
-         fx=dict(sweep=(0.0, 1.0, 9.0, 0.46, 3.1), static=(0.0, 0.28, 0.55),
-                 rotors=[(0.66, 0.155, 0.075)]),
-         caption="The cousins are listening. Good.", narration="n8", fade_in=0.4),
+         camera=("hand", 1.09, 0.56, 0.48, 0.012),
+         fx=dict(sweep=(0.0, 0.95, 9.0, 0.46, 3.1), static=(0.0, 0.28, 0.55),
+                 glare=(0.34, 0.10, 0.80, 0.90), rotors=[(0.638, 0.245, 0.060)]),
+         caption="The cousins are listening. Good.", narration="n8"),
 
     dict(id="s24", src="door", dur=9.0,
-         camera=("push", 0.99, 1.03, 0.50, 0.44),
-         fx=dict(rain=0.5, rain_region=(0.34, 0.0, 0.66, 0.55), bulb=(0.335, 0.175, 0.07, "spill"),
-                 puddle=(0.36, 0.86, 0.62, 1.0, 0.8)),
-         caption="So are we.", narration=None, fade_in=1.4),
+         camera=("push", 1.00, 1.045, 0.50, 0.54),
+         fx=dict(rain=0.45, rain_region=(0.40, 0.30, 0.60, 0.66), bulb=(0.497, 0.265, 0.042, "spill"),
+                 puddle=(0.42, 0.70, 0.58, 0.80, 0.7)),
+         caption="So are we.", narration=None, fade_in=0.45),
 ]
 
 DURATION = TITLE_DUR + sum(s["dur"] for s in SHOTS) + END_DUR

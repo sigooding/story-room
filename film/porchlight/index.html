@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PORCHLIGHT (1974) — a short film</title>
+<style>
+  :root{
+    --ink:#12120f; --olive:#5d6b45; --avocado:#8f9a52; --mustard:#d3a544;
+    --rust:#a4543a; --cream:#efe6cf; --night:#1b2430; --paper:#e8dfc7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#0d0d0b;color:var(--cream);
+    font-family:"Courier New",Courier,monospace;}
+  body{
+    background-image:
+      radial-gradient(ellipse at 50% -10%, #2b3226 0%, #0d0d0b 60%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px);
+  }
+  .frame{max-width:1180px;margin:0 auto;padding:26px 20px 60px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+    border-bottom:2px solid var(--mustard);padding-bottom:12px;margin-bottom:20px;flex-wrap:wrap}
+  .title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,5vw,58px);
+    letter-spacing:.16em;margin:0;color:var(--paper);text-shadow:2px 2px 0 #000}
+  .sub{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mustard);margin-top:6px}
+  .owner{font-size:11px;letter-spacing:.18em;color:#7f8a6a;text-align:right;line-height:1.7}
+  .reel{position:relative;border:3px solid #23231c;background:#000;
+    box-shadow:0 0 0 1px #3a3a2e, 0 26px 60px rgba(0,0,0,.85)}
+  video{display:block;width:100%;height:auto;background:#000}
+  .slate{display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+    margin-top:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9b18d}
+  .slate b{color:var(--mustard);font-weight:400}
+  .slate a{color:var(--paper);text-decoration:none;border-bottom:1px dotted var(--mustard)}
+  .slate a:hover{color:var(--mustard)}
+  h2{font-family:Georgia,serif;font-size:15px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--mustard);border-bottom:1px solid #2f3a2a;padding-bottom:7px;margin:46px 0 18px;font-weight:400}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(268px,1fr))}
+  figure{margin:0;background:#15150f;border:2px solid #2c2c22;padding:8px}
+  figure img{display:block;width:100%;height:auto;filter:contrast(1.02) saturate(1.02)}
+  figcaption{font-size:10.5px;letter-spacing:.1em;color:#8e9a76;padding-top:7px;line-height:1.5}
+  figcaption b{color:var(--cream);font-weight:400;letter-spacing:.14em}
+  .plates{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .note{font-size:12px;line-height:1.9;color:#9aa585;max-width:74ch}
+  .note em{color:var(--paper);font-style:normal;border-bottom:1px dotted #55603f}
+  footer{margin-top:54px;border-top:1px solid #2f3a2a;padding-top:14px;
+    font-size:10.5px;letter-spacing:.16em;color:#6d7857}
+  .lamp{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mustard);
+    box-shadow:0 0 9px 3px rgba(211,165,68,.5);vertical-align:1px;margin-right:7px;
+    animation:breath 6.5s ease-in-out infinite}
+  @keyframes breath{0%,100%{opacity:.55}50%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <header>
+    <div>
+      <h1 class="title">PORCHLIGHT</h1>
+      <div class="sub"><span class="lamp"></span>The cousins are listening. &nbsp;·&nbsp; 2 min 34 s &nbsp;·&nbsp; 1974</div>
+    </div>
+    <div class="owner">
+      A STORY ROOM PRODUCTION<br>
+      4:3 &nbsp;·&nbsp; 24 FRAMES &nbsp;·&nbsp; 1152×864<br>
+      <span style="color:#5f6a4c">SECOND SHORT · FIRST ONE: THE LANTERN KEEPER</span>
+    </div>
+  </header>
+
+  <div class="note" style="border-left:2px solid var(--rust);padding:10px 14px;margin:0 0 16px;background:#16160f">
+    <b style="color:var(--mustard);letter-spacing:.16em">NOTE</b> &nbsp;The cut below is the first export, which
+    sat in the picture only. A correction pass since then fixed a framing bug that had
+    been cropping every shot to about 45% of its drawing, redrew seven plates and
+    removed a near-black frame at every cut. The stills and plates on this page are the
+    corrected ones; the video is not until it's re-exported.
+  </div>
+
+  <div class="reel">
+    <video id="reel" controls preload="metadata" playsinline
+      poster="release/stills/01_title.jpg">
+      <source src="release/porchlight_web.mp4" type="video/mp4">
+      <source src="release/porchlight_master.mp4" type="video/mp4">
+      Sorry — your browser can't play this. The cut is at
+      <code>release/porchlight_master.mp4</code>.
+    </video>
+  </div>
+
+  <div class="slate">
+    <span><b>Cut</b> 2:34.50</span>
+    <span><b>Picture</b> 1152×864</span>
+    <span><b>Sound</b> 44.1 k stereo</span>
+    <span><b>Score</b> pads · flute · celesta</span>
+    <span><a href="release/porchlight_master.mp4" download>Download master (43 MB)</a></span>
+    <span><a href="release/porchlight_web.mp4" download>Web (20 MB)</a></span>
+    <span><a href="release/porchlight_soundtrack.mp3" download>Soundtrack mp3</a></span>
+  </div>
+
+  <h2>Frames from the cut</h2>
+  <div class="grid">
+    <figure><img src="release/stills/01_title.jpg" alt="Title card"><figcaption><b>TITLE</b><br>Painted on card, halftone, sprocket wear.</figcaption></figure>
+    <figure><img src="release/stills/t12.jpg" alt="June at the window"><figcaption><b>0:12 — THE WINDOW</b><br>Two listeners crossing the searchlight.</figcaption></figure>
+    <figure><img src="release/stills/t46.jpg" alt="Kitchen"><figcaption><b>0:46 — THE KITCHEN</b><br>Supper, and the amendment on the plate.</figcaption></figure>
+    <figure><img src="release/stills/t62.jpg" alt="Barn"><figcaption><b>1:02 — THE BARN</b><br>Nine hundred feet of tape on the bench.</figcaption></figure>
+    <figure><img src="release/stills/t92.jpg" alt="Fence line"><figcaption><b>1:32 — THE FENCE</b><br>Eli, a box of lamps, and a straight answer.</figcaption></figure>
+    <figure><img src="release/stills/t120.jpg" alt="Listener"><figcaption><b>2:00 — THE LISTENER</b><br>A cousin in the meadow, listening.</figcaption></figure>
+    <figure><img src="release/stills/t137.jpg" alt="Porches from above"><figcaption><b>2:17 — PORCHES</b><br>Nine lights, four hundred yards apart.</figcaption></figure>
+    <figure><img src="release/stills/t146.jpg" alt="Doorway"><figcaption><b>2:26 — THE DOORWAY</b><br>So are we.</figcaption></figure>
+  </div>
+
+  <h2>The plates</h2>
+  <div class="grid plates">
+    <figure><img src="art/plate_01_window.png" alt="Window plate"><figcaption><b>PLATE 01</b> — THREE-PANE WINDOW<br>The anchor illustration.</figcaption></figure>
+    <figure><img src="art/plate_02_porch_rain.png" alt="Porch in rain"><figcaption><b>PLATE 02</b> — PORCH, RAIN<br>One bare bulb over wet boards.</figcaption></figure>
+    <figure><img src="art/plate_03_kitchen.png" alt="Kitchen"><figcaption><b>PLATE 03</b> — KITCHEN<br>Avocado cabinets, October 1973.</figcaption></figure>
+    <figure><img src="art/plate_04_mother.png" alt="Mother"><figcaption><b>PLATE 04</b> — THE MOTHER<br>Tea, and a conversation already amended.</figcaption></figure>
+    <figure><img src="art/plate_05_barn.png" alt="Barn"><figcaption><b>PLATE 05</b> — THE BARN<br>Bolts, a soldering iron, a receiver open.</figcaption></figure>
+    <figure><img src="art/plate_06_tower.png" alt="Tower"><figcaption><b>PLATE 06</b> — THE TOWER<br>The Tone comes from somewhere.</figcaption></figure>
+    <figure><img src="art/plate_07_listener.png" alt="Listener"><figcaption><b>PLATE 07</b> — LISTENER<br>It does not hurry.</figcaption></figure>
+    <figure><img src="art/plate_08_porches.png" alt="Porches"><figcaption><b>PLATE 08</b> — PORCHES<br>What a clean house looks like from above.</figcaption></figure>
+    <figure><img src="art/plate_09_dawn.png" alt="Dawn"><figcaption><b>PLATE 09</b> — DAWN<br>The seam closes again.</figcaption></figure>
+    <figure><img src="art/plate_10_courthouse.png" alt="Courthouse"><figcaption><b>PLATE 10</b> — COURTHOUSE<br>Paperwork for the occupation.</figcaption></figure>
+    <figure><img src="art/plate_03_door.png" alt="Doorway"><figcaption><b>CLOSING PLATE</b> — THE DOORWAY<br>Redrawn from the second reference frame.</figcaption></figure>
+  </div>
+
+  <h2>The film</h2>
+  <p class="note">
+    Two years into a polite occupation, a linotype operator who can hear the invaders
+    editing people's minds under the radio static has to choose between the broadcast
+    that could wake a whole town and the mother who has already been made quiet.
+    <br><br>
+    The occupation isn't a monster. It's a carrier tone under every station, warm as a
+    furnace hum — <em>the Tone</em> — and it drops for nine seconds every eleven minutes.
+    Inside the seam, the amended are still in there. Nine porch lights and a radio are
+    the resistance; a light on the porch means the house is clean.
+    <br><br>
+    Source files in <code>film/porchlight/</code>: the screenplay, the production bible,
+    the plates, and the renderer. This page is the preview reel.
+  </p>
+
+  <footer>
+    PORCHLIGHT · STORY ROOM · MMXXV &nbsp;—&nbsp; set in 1974, printed on nothing in particular
+  </footer>
+</div>
+
+<script>
+  // keep the reel inside the page and stop the two copies from fighting
+  const reel = document.getElementById('reel');
+  reel.addEventListener('play', () => { reel.controls = true; });
+</script>
+</body>
+</html>

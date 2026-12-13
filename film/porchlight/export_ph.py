@@ -34,10 +34,12 @@ OUT = os.path.join(HERE, "out")
 
 # The picture is 4:3 and every dimension stays even for yuv420p.
 PRESETS = {
-    "master": dict(w=1376, h=1032, crf="24", render=(1376, 1032),
-                   extra=["-tune", "grain", "-maxrate", "14M", "-bufsize", "28M"]),
-    "web": dict(w=918, h=688, crf="26", render=(918, 688),
-                extra=["-tune", "grain", "-maxrate", "6M", "-bufsize", "12M"]),
+    # the cut that was actually delivered: 1152x864 at crf 26 is ~2 MB/s and is
+    # the size/quality line for this film; 1376x1032 with grain came out at 215 MB
+    "master": dict(w=1152, h=864, crf="26", render=(1152, 864),
+                   extra=["-maxrate", "9M", "-bufsize", "18M"]),
+    "web": dict(w=918, h=688, crf="27", render=(918, 688),
+                extra=["-maxrate", "6M", "-bufsize", "12M"]),
 }
 
 
