@@ -163,6 +163,8 @@ def frames(preset: str, start=0.0, end=None, skip_existing=True, quiet=False):
 
 # The stock is grainy, which is expensive to encode cleanly. A capped rate
 # keeps an archival master around 8-12 MB/min instead of 150 MB/min.
+CRF = {"master": 20, "hd": 20, "square": 21, "vertical": 21, "pal": 22}
+
 BITRATE = {
     "master": "14000k",
     "hd": "16000k",
@@ -172,7 +174,7 @@ BITRATE = {
 }
 
 
-def encode(preset: str, frames_dir: str, audio: str | None, target: str, crf=20):
+def encode(preset: str, frames_dir: str, audio: str | None, target: str, crf=None):
     from engine.ffmpeg import ffmpeg_path
 
     ff = ffmpeg_path()
@@ -182,7 +184,8 @@ def encode(preset: str, frames_dir: str, audio: str | None, target: str, crf=20)
     cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "slow",
             "-maxrate", BITRATE.get(preset, "10000k"),
             "-bufsize", "24000k",
-            "-crf", str(crf), "-tune", "grain", "-movflags", "+faststart"]
+            "-crf", str(crf if crf is not None else CRF.get(preset, 20)),
+            "-tune", "grain", "-movflags", "+faststart"]
     if audio:
         cmd += ["-c:a", "aac", "-b:a", "192k", "-shortest"]
     cmd += [target]
@@ -213,7 +216,8 @@ def main(argv=None):
     ap.add_argument("--audio", action="store_true", help="regenerate the score")
     ap.add_argument("--start", type=float, default=0.0)
     ap.add_argument("--end", type=float, default=None)
-    ap.add_argument("--crf", type=int, default=17)
+    ap.add_argument("--crf", type=int, default=None,
+                    help="override the preset's default quality")
     ap.add_argument("--clean", action="store_true", help="delete frames after encoding")
     args = ap.parse_args(argv)
 

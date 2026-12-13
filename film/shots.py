@@ -87,11 +87,11 @@ SHOTS = [
 
     # --- 8. FIRST LIGHT --------------------------------------------------
     dict(id="s17", src="08_dawn", dur=9.0,
-         camera=("pull", 1.12, 1.02, 0.42, 0.54),
-         fx=dict(glow=True, glitter=(0.66, 0.80, 0.4), rings=(0.735, 0.34, 0.20)),
+         camera=("pan", 0.42, 0.60, 0.45, 0.36, 0.60),
+         fx=dict(glow=True, glitter=(0.55, 0.78, 0.4)),
          caption=None, fade_in=0.7),
     dict(id="s18", src="08_dawn", dur=5.5,
-         camera=("push", 1.06, 1.14, 0.30, 0.62),
+         camera=("pull", 0.50, 0.32, 0.36, 0.62),
          fx=dict(glow=True),
          caption="He never kept it alone."),
 ]

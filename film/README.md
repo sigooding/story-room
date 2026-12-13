@@ -19,9 +19,9 @@ titles and score are generated frame by frame.
 | --- | --- |
 | `out/the_lantern_keeper_master.mp4` | 1280×960 WPA 4:3 master (≈13 Mbps) |
 | `out/the_lantern_keeper_web.mp4` | lighter streaming copy, same picture |
-| `out/the_lantern_keeper_hd.mp4` | 1920×1080 (opened to 16:9, re-composed) |
-| `out/the_lantern_keeper_square.mp4` | 1080×1080 for social |
-| `out/the_lantern_keeper_vertical.mp4` | 1080×1920 for phones |
+| `out/the_lantern_keeper_hd.mp4` | 1920×1080, 4:3 picture on a bled ink matte |
+| `out/the_lantern_keeper_square.mp4` | 1080×1080 for social (mounted) |
+| `out/the_lantern_keeper_vertical.mp4` | 1080×1920 for phones, with programme slug |
 | `out/the_lantern_keeper_pal.mp4` | 720×576 PAL |
 | `out/soundtrack.wav` | the score, 44.1 kHz stereo |
 | `out/contact.png` | contact sheet of the whole cut |
@@ -35,7 +35,7 @@ python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 # one command for the master, score and encode
 python export.py
 
-# other deliveries (each re-composes the artwork, no cropping or pillarboxing)
+# other deliveries (the 4:3 picture is mounted, never cropped into mush)
 python export.py --preset hd
 python export.py --preset square
 python export.py --preset vertical
@@ -77,8 +77,8 @@ sandbox; the HD re-composition is slower still.
 | 14 | `06_whale` | embers off the water | 5.5 |
 | 15 | `07_town` | every window on the coast lights | 8.0 |
 | 16 | `07_town` | "learned his name" | 4.0 |
-| 17 | `08_dawn` | first light, a slow pull back | 9.0 |
-| 18 | `08_dawn` | "he never kept it alone" | 5.5 |
+| 17 | `08_dawn` | first light: sun, sea and gulls, panning to the keeper | 9.0 |
+| 18 | `08_dawn` | "he never kept it alone" — pulls back to the sun | 5.5 |
 | — | end card | *for the ones who keep the light* | 12.0 |
 
 ## How it is made

@@ -87,7 +87,8 @@ def camera_frame(src: str, cam, u: float) -> Image.Image:
     kind = cam[0]
     if kind == "static":
         z = cam[1]
-        ax = ay = 0.5
+        ax = cam[2] if len(cam) > 2 else 0.5
+        ay = cam[3] if len(cam) > 3 else 0.5
     elif kind in ("push", "pull"):
         _, z0, z1, ax, ay = cam
         e = ease_in_out(u)
@@ -102,7 +103,7 @@ def camera_frame(src: str, cam, u: float) -> Image.Image:
         z = 1.0
         ax = ay = 0.5
 
-    if kind not in ("pan",):
+    if kind in ("push", "pull"):
         ax = cam[3] if len(cam) > 3 else 0.5
         ay = cam[4] if len(cam) > 4 else 0.5
 
