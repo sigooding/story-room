@@ -23,7 +23,7 @@ the coat that is supposed to be in an evidence locker in Carson City.
 | `web/the_blue_room.mp3` | the whole file read aloud, 3 min 25 s, over an original score |
 | `web/vera_statement.mp3` | her statement alone, on the same tape |
 | `art/plates/` | the exhibit photographs, full size |
-| `art/sheets/` | reference sheets for Vera Lyle, Ray Figg, Marla Kay |
+| `art/sheets/` | identity sheets for Vera Lyle, Marla Kay, Ray Figg |
 | `art/refs/` | the two supplied frames, and the crops used as identity references |
 | `audio/raw/` | the seven voice takes, straight from the synthesiser |
 | `audio/mix.py` | the score and the mix — synthesised, reproducible |
@@ -64,17 +64,27 @@ those two — the motor court, Voss at his counter, Cal Pruitt at his table, the
 county ledger, the eleven retouched photographs in a shoebox, the room above
 the shoe repair, the county burial.
 
-Identity is held by three reference sheets (the scar through the left eyebrow,
-the mole low on the right cheek, the nickel-sized burn on the back of the left
-hand, the ring on the little finger of the right). Where a plate drifts — the
-third barn door, the Kansas calendar on a Nevada wall — the caption says so
-rather than pretending otherwise.
+Identity is held by three reference sheets and one rule: **the family must be
+unmistakable, the woman must be specific.** Vera carries the pale scar through
+the left eyebrow, the mole low on the right cheek, the nickel-sized burn on the
+back of the left hand, and the thin gold ring on the little finger of the
+*right* hand. Marla shares the hair, jaw, mouth and mole, and carries none of
+the damage — no scar, no burn, a gold band on the *left* hand, no coat. Ray
+Figg carries the broken nose and the folder.
+
+The page's **Continuity** section states these rules and shows the three
+sheets, so the standard is visible rather than implied. Where a plate still
+drifts — the calendar on Voss's wall says Kansas — the caption says so rather
+than letting the story pretend otherwise.
 
 ## Limits, honestly
 
 - **The photographs are generated.** They are staged to the file's descriptions
-  and held together by reference sheets, not by a photographic shoot. Colours
-  and props drift a little between plates; the captions name the drift.
+  and held together by reference sheets used as image references, not by a
+  photographic shoot. The identity-critical frames (the two anchors, Vera's
+  sheet, Exhibit B, Marla's sheet and her booth) were re-shot against those
+  sheets until the faces held. Props and signage still drift in the minor
+  plates; the captions name the drift.
 - **The voices are synthetic.** Both are registered TTS voices, processed to
   sound like 1974 tape. They are not actors and they do not perform; they read.
 - **The score is synthesised.** No live instruments, no samples, no loops.
