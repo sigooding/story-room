@@ -196,3 +196,19 @@ carrier baked into it, and a single narrated voice-over.
 | `porchlight/PORCHLIGHT_screenplay.md` | full screenplay and feature treatment |
 | `porchlight/PRODUCTION.md` | the production bible |
 
+## Also in this directory: THE WAR OF THE WORLDS (1978)
+
+A third, independent short made with the same studio approach — see
+[`war-of-the-worlds/README.md`](war-of-the-worlds/README.md). **THE WAR OF THE
+WORLDS** is a 2 min 7 s 4:3 piece about a radio repairman who hears the
+Martian invasion first as a signal on his bench. It was built from reference
+sheets made before any plate, twelve illustrated plates, a synthesised score
+with a carrier pulse, and a single narrated voice-over.
+
+| file | what |
+| --- | --- |
+| `war-of-the-worlds/release/war_of_the_worlds_master.mp4` | 1152×864 4:3 master, 2:07 |
+| `war-of-the-worlds/release/war_of_the_worlds_web.mp4` | 918×688 light copy |
+| `war-of-the-worlds/release/war_of_the_worlds_soundtrack.mp3` | score + narration |
+| `war-of-the-worlds/WOTW_screenplay.md` | full screenplay and tone notes |
+| `war-of-the-worlds/PRODUCTION.md` | the production bible |
