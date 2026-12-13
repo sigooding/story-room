@@ -1,0 +1,17 @@
+# THE BLUE ROOM — regenerable or intermediate files
+
+# mix.py writes these; the delivered MP3s live in web/
+audio/out/*.wav
+audio/out/_*
+
+# the page's copies of the audio are the deliverable, but if they need to be
+# rebuilt from a fresh mix, this keeps the repository small
+# (comment the next two lines in if you are re-mixing and want a clean tree)
+# web/the_blue_room.mp3
+# web/vera_statement.mp3
+
+# scratch
+art/unused/
+*.pyc
+__pycache__/
+.venv/

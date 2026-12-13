@@ -1,0 +1,466 @@
+/* ============================================================
+   THE BLUE ROOM — case file 74-1109
+   No porcelain, no midnight blue, no serif-in-a-gold-frame.
+   A manila folder, a typewriter, a stolen photograph, 1974.
+   ============================================================ */
+
+@font-face{font-family:"Special Elite";src:url("fonts/special-elite-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Anton";src:url("fonts/anton-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Caveat";src:url("fonts/caveat-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Spectral";src:url("fonts/spectral-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Spectral";src:url("fonts/spectral-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --manila:#d9c9a4;
+  --manila-deep:#c6b184;
+  --paper:#efe6d2;
+  --paper-cool:#e4e0d2;
+  --ink:#1d1a16;
+  --ink-soft:#4a443a;
+  --stamp:#8f2f22;
+  --stamp-soft:#a8523f;
+  --police:#1f3552;
+  --neon-green:#77c9a4;
+  --neon-red:#d7523f;
+  --rule:#b6a480;
+  --shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 18px 40px rgba(20,16,10,.28);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+body{
+  margin:0;
+  background:#141210;
+  background-image:
+    radial-gradient(120vw 60vh at 50% -10%, #2a231c 0%, #141210 60%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px);
+  color:var(--ink);
+  font-family:"Spectral",Georgia,serif;
+  font-size:17px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------------- the folder ---------------- */
+
+.folder{
+  max-width:1080px;
+  margin:0 auto;
+  background:var(--manila);
+  background-image:
+    radial-gradient(140% 60% at 20% 0%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(80% 40% at 100% 100%, rgba(120,96,56,.22), transparent 70%);
+  box-shadow:var(--shadow);
+  border-left:14px solid var(--manila-deep);
+  border-right:1px solid rgba(90,72,44,.35);
+  position:relative;
+}
+.folder::after{ /* coffee ring */
+  content:"";
+  position:absolute; right:6%; top:180px; width:150px; height:150px; border-radius:50%;
+  border:9px solid rgba(120,80,44,.10);
+  box-shadow:0 0 0 2px rgba(120,80,44,.05) inset;
+  pointer-events:none;
+}
+
+.paper{
+  background:var(--paper);
+  background-image:
+    radial-gradient(60% 40% at 10% 0%, rgba(255,255,255,.6), transparent),
+    repeating-linear-gradient(90deg, rgba(90,70,40,.016) 0 1px, transparent 1px 4px);
+  margin:0 0 0 0;
+  padding:44px clamp(20px,5vw,64px) 56px;
+  border-top:1px solid rgba(90,72,44,.22);
+  border-bottom:1px solid rgba(90,72,44,.18);
+}
+
+/* ---------------- header ---------------- */
+
+header.masthead{
+  padding:34px clamp(20px,5vw,64px) 26px;
+  position:relative;
+}
+.masthead .agency{
+  font-family:"Special Elite",monospace;
+  font-size:11px; letter-spacing:.34em; text-transform:uppercase;
+  color:var(--ink-soft);
+  display:flex; gap:22px; flex-wrap:wrap; align-items:baseline;
+}
+.masthead .agency b{color:var(--ink);font-weight:400}
+h1.title{
+  font-family:"Anton",Impact,sans-serif;
+  font-weight:400;
+  font-size:clamp(58px,13vw,150px);
+  line-height:.82;
+  letter-spacing:-.02em;
+  margin:.28em 0 .1em;
+  color:var(--ink);
+  text-transform:uppercase;
+  mix-blend-mode:multiply;
+}
+h1.title .the{
+  display:block; font-size:.19em; letter-spacing:.52em; opacity:.75;
+  margin-left:.35em;
+}
+.stamp{
+  position:absolute; right:clamp(10px,4vw,54px); top:16px;
+  transform:rotate(-7deg);
+  border:4px double var(--stamp);
+  color:var(--stamp);
+  font-family:"Special Elite",monospace;
+  font-size:clamp(10px,1.5vw,13px);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  padding:10px 14px;
+  text-align:center;
+  line-height:1.5;
+  opacity:.86;
+  mix-blend-mode:multiply;
+  max-width:220px;
+}
+.stamp b{display:block;font-size:1.5em;letter-spacing:.1em}
+.stamp .paid{color:var(--police);border-color:var(--police)}
+
+.deck{
+  font-family:"Caveat",cursive;
+  font-size:clamp(22px,3vw,30px);
+  line-height:1.25;
+  color:#3a3226;
+  max-width:32ch;
+  margin:18px 0 6px;
+  transform:rotate(-1deg);
+}
+
+.filing{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px 26px;
+  margin-top:26px;padding-top:16px;
+  border-top:1px solid var(--rule);
+  font-family:"Special Elite",monospace;
+  font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.filing span b{display:block;color:var(--ink);letter-spacing:.06em;font-weight:400;font-size:12px}
+
+/* ---------------- reading nav ---------------- */
+
+nav.rail{
+  position:sticky; top:0; z-index:30;
+  display:flex; gap:2px; overflow-x:auto;
+  background:#1b1713;
+  border-top:1px solid #3a3129;
+  border-bottom:1px solid #3a3129;
+  scrollbar-width:none;
+}
+nav.rail::-webkit-scrollbar{display:none}
+nav.rail a{
+  flex:0 0 auto;
+  color:#b9ab8c; text-decoration:none;
+  font-family:"Special Elite",monospace;
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  padding:13px 14px;
+  border-right:1px solid #2c251e;
+  white-space:nowrap;
+}
+nav.rail a:hover{color:#f0e4c8;background:#221c16}
+nav.rail a.active{color:var(--manila);background:#2a231b}
+nav.rail a .n{color:#7d6a4c;margin-right:6px}
+
+/* ---------------- sections ---------------- */
+
+section{scroll-margin-top:52px}
+.section-head{
+  display:flex;align-items:flex-end;gap:16px;
+  margin:0 0 22px;
+}
+.section-head .num{
+  font-family:"Anton",Impact,sans-serif;
+  font-size:clamp(40px,7vw,72px);line-height:.8;
+  color:rgba(29,26,22,.22);
+}
+.section-head h2{
+  font-family:"Anton",Impact,sans-serif;
+  font-weight:400;
+  font-size:clamp(22px,4vw,40px);
+  letter-spacing:.012em;line-height:.95;
+  margin:0;text-transform:uppercase;
+}
+.section-head .sub{
+  margin-left:auto;text-align:right;
+  font-family:"Special Elite",monospace;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+  max-width:200px;line-height:1.6;
+}
+
+p{max-width:66ch}
+p.lead{font-size:1.12em}
+p.drop::first-letter{
+  float:left;font-family:"Anton",Impact,sans-serif;
+  font-size:4.4em;line-height:.72;padding:.06em .1em 0 0;color:var(--ink);
+}
+blockquote{
+  margin:26px 0;padding:0 0 0 22px;
+  border-left:3px solid var(--stamp-soft);
+  font-style:italic;color:#332c23;max-width:60ch;
+}
+blockquote p{max-width:none}
+.small{font-size:.86em;color:var(--ink-soft)}
+.rule{height:1px;background:var(--rule);margin:34px 0;opacity:.8}
+
+/* ---------------- filed documents ---------------- */
+
+.doc{
+  background:var(--paper-cool);
+  border:1px solid rgba(90,72,44,.28);
+  box-shadow:0 1px 0 #fff inset, 0 10px 24px rgba(40,32,20,.12);
+  padding:26px clamp(16px,3vw,30px);
+  margin:26px 0;
+  position:relative;
+  font-family:"Special Elite",monospace;
+  font-size:14.5px;line-height:1.72;
+}
+.doc::before{
+  content:attr(data-form);
+  position:absolute;left:-1px;top:-1px;
+  background:var(--paper-cool);
+  border:1px solid rgba(90,72,44,.28);
+  border-left:0;border-top:0;
+  padding:2px 9px;
+  font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:#6d6047;
+}
+.doc h4{
+  margin:.6em 0 .2em;font-weight:400;
+  font-family:"Special Elite",monospace;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6d6047;
+}
+.doc p{margin:.55em 0;max-width:62ch}
+.doc .row{display:grid;grid-template-columns:180px 1fr;gap:6px 18px;margin:.18em 0}
+.doc .row span:first-child{letter-spacing:.14em;text-transform:uppercase;font-size:10px;color:#6d6047}
+.q{color:#2b3a52}
+.a{color:#241f19}
+
+/* ---------------- exhibit plates ---------------- */
+
+figure.exhibit{
+  margin:34px 0;
+  background:#0f0d0b;
+  padding:12px 12px 0;
+  box-shadow:0 12px 34px rgba(20,16,10,.34);
+  position:relative;
+  transform:rotate(var(--tilt,-.6deg));
+}
+figure.exhibit img{
+  display:block;width:100%;height:auto;
+  filter:contrast(1.03) saturate(.97);
+}
+figure.exhibit figcaption{
+  padding:12px 2px 14px;
+  font-family:"Special Elite",monospace;
+  font-size:10.5px;letter-spacing:.11em;
+  color:#b9ac90;line-height:1.7;
+}
+figure.exhibit figcaption b{
+  color:#f0e6d0;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:400;display:block;margin-bottom:4px;
+}
+figure.exhibit .tag{
+  position:absolute;top:-14px;left:-10px;
+  background:var(--paper);
+  border:1px solid rgba(90,72,44,.4);
+  padding:5px 11px;transform:rotate(-3deg);
+  font-family:"Special Elite",monospace;
+  font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#5f543e;
+  box-shadow:0 4px 10px rgba(0,0,0,.25);
+}
+figure.exhibit.photo::after{ /* paper border like a mounted print */
+  content:"";position:absolute;inset:12px 12px 0 12px;border:1px solid rgba(255,255,255,.10);
+  pointer-events:none;
+}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media (max-width:820px){ .half{grid-template-columns:1fr} }
+
+/* ---------------- errors list ---------------- */
+
+ol.errors{list-style:none;counter-reset:e;margin:0;padding:0}
+ol.errors li{
+  counter-increment:e;
+  position:relative;
+  padding:16px 0 16px 62px;
+  border-bottom:1px dashed var(--rule);
+  max-width:70ch;
+}
+ol.errors li:last-child{border-bottom:0}
+ol.errors li::before{
+  content:"0" counter(e);
+  position:absolute;left:0;top:12px;
+  font-family:"Anton",Impact,sans-serif;
+  font-size:26px;color:var(--stamp);opacity:.85;
+}
+ol.errors b{
+  font-family:"Special Elite",monospace;font-weight:400;
+  letter-spacing:.14em;text-transform:uppercase;font-size:11px;
+  display:block;margin-bottom:4px;color:#2a241c;
+}
+
+/* ---------------- ledger / numbers ---------------- */
+
+.ledger{
+  background:var(--stamp);
+  color:#f2e2cf;
+  padding:22px clamp(16px,3vw,28px);
+  font-family:"Special Elite",monospace;
+  letter-spacing:.14em;
+  font-size:clamp(11px,1.7vw,14px);
+  text-transform:uppercase;
+  line-height:2;
+  box-shadow:0 12px 30px rgba(90,30,20,.28);
+}
+.ledger .big{font-size:1.55em;letter-spacing:.18em;display:block;margin:6px 0 2px}
+
+/* ---------------- cast strip ---------------- */
+
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin:30px 0}
+.cast .card{background:var(--paper-cool);border:1px solid rgba(90,72,44,.26);box-shadow:0 8px 20px rgba(40,32,20,.12)}
+.cast .card img{display:block;width:100%;height:auto;filter:contrast(1.04)}
+.cast .card .txt{padding:14px 16px 18px}
+.cast .name{font-family:"Anton",Impact,sans-serif;font-size:20px;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.cast .role{font-family:"Special Elite",monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#6d6047;margin:6px 0 8px}
+.cast .note{font-size:13.5px;line-height:1.6;color:var(--ink-soft)}
+
+/* ---------------- footer ---------------- */
+
+footer{
+  padding:34px clamp(20px,5vw,64px) 46px;
+  font-family:"Special Elite",monospace;
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5d523d;
+  line-height:2;
+}
+footer .fine{max-width:70ch;letter-spacing:.06em;text-transform:none;font-family:"Spectral",serif;font-size:13px;line-height:1.8;color:#4b4336}
+footer a{color:var(--stamp)}
+
+/* ---------------- end card ---------------- */
+
+.endcard{
+  background:#0d0c0b;color:#d9cdb4;
+  padding:70px clamp(20px,6vw,80px);
+  text-align:center;
+}
+.endcard .claim{font-family:"Special Elite",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8c7d60}
+.endcard .big{
+  font-family:"Anton",Impact,sans-serif;
+  font-size:clamp(30px,6vw,64px);line-height:.95;letter-spacing:.02em;
+  color:#efe4cb;margin:18px auto 10px;max-width:22ch;text-transform:uppercase;
+}
+.endcard .sig{font-family:"Caveat",cursive;font-size:30px;color:#c9b68d;margin-top:12px}
+.endcard .fine{font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6f644d;margin-top:26px;line-height:2}
+
+/* ---------------- top strip ---------------- */
+
+.topbar{
+  background:#0d0c0b;color:#8a7d63;
+  font-family:"Special Elite",monospace;font-size:9.5px;letter-spacing:.22em;
+  text-transform:uppercase;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:9px clamp(14px,4vw,40px);
+  border-bottom:1px solid #241f19;
+}
+.topbar b{color:#d9c9a4;font-weight:400}
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .paper{padding:30px 18px 40px}
+  .filing{gap:8px 16px}
+  .doc{font-size:13px}
+  .doc .row{grid-template-columns:1fr}
+  .folder{border-left:6px solid var(--manila-deep)}
+  .stamp{position:static;transform:rotate(-2deg);display:inline-block;margin-top:14px;max-width:none}
+}
+@media print{
+  body{background:#fff}
+  nav.rail,.topbar{display:none}
+  .folder{box-shadow:none;border:0}
+  figure.exhibit{transform:none;box-shadow:none;background:none;padding:0}
+  figure.exhibit figcaption{color:#333}
+  .endcard{background:#fff;color:#111}
+}
+
+/* ============================================================
+   the tape deck — a page control, not a hero
+   ============================================================ */
+
+.deck-wrap{
+  padding:26px clamp(20px,5vw,64px);
+  background:linear-gradient(180deg,#cfbd96,#c3ae83);
+  border-top:1px solid rgba(90,72,44,.30);
+  border-bottom:1px solid rgba(90,72,44,.30);
+}
+.deck{
+  display:flex;gap:22px;align-items:stretch;
+  background:#191613;
+  border:1px solid #342c24;
+  box-shadow:0 10px 26px rgba(20,14,8,.35), 0 1px 0 rgba(255,255,255,.06) inset;
+  padding:16px 18px;
+  color:#cbbd9f;
+  font-family:"Special Elite",monospace;
+}
+.reels{
+  display:flex;gap:12px;align-items:center;
+  padding:2px 4px;
+}
+.reel{
+  width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, #2a241d 0 26%, #4a4033 27% 62%, #221d18 63% 100%);
+  border:1px solid #4a4033;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.reel span{
+  width:20px;height:20px;border-radius:50%;
+  background:#191613;border:1px solid #5b4e3d;
+  position:relative;
+}
+.reel span::before,
+.reel span::after{
+  content:"";position:absolute;left:50%;top:50%;
+  width:2px;height:26px;background:#5b4e3d;
+  transform-origin:50% 0;
+  transform:translate(-50%,-50%) rotate(0deg);
+}
+.reel.spin{animation:spin 3.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .reel.spin{animation:none} }
+
+.deck-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.deck-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.deck-label{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.deck-label .k{
+  font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;
+  border:1px solid #5b4e3d;padding:2px 7px;color:#a8967a;
+}
+.deck-label .t{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#e3d6ba}
+
+button.play{
+  appearance:none;border:1px solid #6c5c45;background:#2a231b;color:#f0e2c2;
+  font-family:"Special Elite",monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  display:flex;align-items:center;gap:9px;padding:8px 14px 8px 10px;cursor:pointer;
+}
+button.play:hover{background:#352c22}
+button.play:focus-visible{outline:2px solid #d9c9a4;outline-offset:2px}
+button.play[aria-pressed="true"]{background:#3a2f24;color:#f7ecd4}
+
+.counter{
+  font-family:"Special Elite",monospace;
+  font-size:20px;letter-spacing:.18em;color:#e3d6ba;
+  padding:4px 10px;background:#0f0d0b;border:1px solid #342c24;
+  align-self:flex-start;
+}
+.deck-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#a8967a}
+.deck-foot .vol{display:flex;align-items:center;gap:8px}
+input[type=range]{width:110px;accent-color:#c9b68d}
+.deck-note{font-family:"Spectral",serif;font-size:12.5px;line-height:1.65;letter-spacing:0;text-transform:none;color:#94866c;margin:2px 0 0;max-width:62ch}
+@media (max-width:640px){
+  .reels{display:none}
+  .counter{font-size:16px}
+}
