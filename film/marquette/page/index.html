@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Minutes of Hot</title>
+<meta name="claude:search" content="A gritty 1970s crime short story called Nine Minutes of Hot, set in 1976 in a cheap residence hotel. A lounge singer named Vera Lusk sits on the edge of a bathtub at four in the morning trying to wash blood out of a white fur coat after her boss is shot. The page is a dark film-noir reading experience with a narrated audio version you can play, four cinematic film stills, and the full text of the story. Reads like a paperback crime novella or a radio play.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0c0e; --ink2:#131519; --paper:#e9e3d6; --dim:#9a9488;
+    --amber:#c98f3c; --tile:#6d8f9c; --blood:#8a3e2c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink); color:var(--paper);
+    font-family:'Spectral',Georgia,serif; font-weight:300;
+    font-size:clamp(17px,1.15vw + 14px,21px); line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* film grain over everything */
+  body::after{
+    content:''; position:fixed; inset:-50%; pointer-events:none; z-index:50;
+    opacity:.055; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+    animation:grain 1.1s steps(3) infinite;
+  }
+  @keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-3%,2%)}66%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
+
+  .wrap{max-width:46rem;margin:0 auto;padding:0 1.5rem}
+
+  /* ---- hero ---- */
+  header{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+  header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 32%}
+  header .scrim{position:absolute;inset:0;
+    background:linear-gradient(to bottom,rgba(11,12,14,.55) 0%,rgba(11,12,14,.05) 32%,rgba(11,12,14,.82) 78%,var(--ink) 100%)}
+  .hero{position:relative;width:100%;padding:0 1.5rem 3.5rem}
+  .hero-in{max-width:46rem;margin:0 auto}
+  .kicker{font-family:'Archivo',sans-serif;font-size:.68rem;letter-spacing:.38em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:1.1rem}
+  h1{font-family:'Archivo Black',sans-serif;font-weight:400;
+    font-size:clamp(2.6rem,8.5vw,5.4rem);line-height:.92;letter-spacing:-.02em;
+    text-transform:uppercase;text-shadow:0 2px 40px rgba(0,0,0,.8)}
+  h1 .b{display:block;color:var(--amber)}
+  .byline{margin-top:1.3rem;font-size:.95rem;color:var(--dim);font-style:italic}
+
+  /* ---- listen ---- */
+  .listen{border-top:1px solid rgba(233,227,214,.12);border-bottom:1px solid rgba(233,227,214,.12);
+    margin:3.5rem 0 4rem;padding:2rem 0;background:rgba(109,143,156,.045)}
+  .listen h2{font-family:'Archivo',sans-serif;font-weight:600;font-size:.7rem;
+    letter-spacing:.3em;text-transform:uppercase;color:var(--tile);margin-bottom:.5rem}
+  .listen p{font-size:.95rem;color:var(--dim);margin-bottom:1.3rem}
+  audio{width:100%;height:42px;filter:invert(.9) hue-rotate(180deg) saturate(.35)}
+
+  /* ---- prose ---- */
+  main{padding-bottom:5rem}
+  p{margin:0 0 1.45em}
+  .drop::first-letter{float:left;font-family:'Archivo Black',sans-serif;
+    font-size:4.1rem;line-height:.78;padding:.3rem .55rem 0 0;color:var(--amber)}
+  em{font-style:italic;color:#f2ecdf}
+  .rule{display:flex;justify-content:center;gap:.9rem;margin:3.2rem 0}
+  .rule span{width:4px;height:4px;background:var(--dim);border-radius:50%;opacity:.55}
+  .beat{font-family:'Archivo Black',sans-serif;text-transform:uppercase;
+    font-size:clamp(1.3rem,3.4vw,1.9rem);line-height:1.15;letter-spacing:-.01em;
+    color:#f6f1e6;margin:2.6rem 0 2rem}
+  .beat.red{color:var(--blood)}
+
+  figure{margin:3rem 0}
+  figure.bleed{max-width:72rem;margin-left:auto;margin-right:auto;padding:0 1.5rem}
+  figure img{width:100%;display:block;filter:saturate(.88) contrast(1.04)}
+  figcaption{font-family:'Archivo',sans-serif;font-size:.68rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--dim);margin-top:.85rem}
+
+  /* ---- colophon ---- */
+  footer{border-top:1px solid rgba(233,227,214,.12);padding:3rem 0 5rem;
+    font-size:.85rem;color:var(--dim);line-height:1.75}
+  footer h3{font-family:'Archivo',sans-serif;font-weight:600;font-size:.68rem;
+    letter-spacing:.3em;text-transform:uppercase;color:var(--tile);margin-bottom:1.1rem}
+  footer dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.4rem;margin-bottom:1.6rem}
+  footer dt{font-family:'Archivo',sans-serif;font-size:.68rem;letter-spacing:.14em;
+    text-transform:uppercase;color:#6f6a60;white-space:nowrap}
+  footer dd{color:var(--dim)}
+  @media(max-width:520px){footer dl{grid-template-columns:1fr;gap:.1rem 0}
+    footer dd{margin-bottom:.8rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="img/bathroom.jpg" alt="A woman in a black slip sits on the edge of a filthy bathtub in a blue-tiled bathroom, smoking, a white fur coat dumped on the floor">
+  <div class="scrim"></div>
+  <div class="hero">
+    <div class="hero-in">
+      <div class="kicker">A short story &middot; 1976</div>
+      <h1>Nine Minutes<span class="b">of Hot</span></h1>
+      <p class="byline">The Hotel Marquette, room six. Four in the morning.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="listen">
+    <h2>Listen</h2>
+    <p>The whole story, read aloud &mdash; 5 min 49 s. Headphones if you have them.</p>
+    <audio controls preload="metadata" src="audio.mp3"></audio>
+  </section>
+
+  <main>
+    <p class="drop">The Hotel Marquette gives you nine minutes of hot water. Nine. I know,
+    because I've run it four times tonight and I counted every one.</p>
+
+    <p>You get in, you turn the tap, and somewhere down in the basement a boiler
+    the size of a Buick decides how much of a person you are. Nine minutes. Then
+    it goes cold so fast it feels personal.</p>
+
+    <p>My name is Vera Lusk. I sing. Sang. At the Blue Cassino, out on Pulaski,
+    Tuesday through Saturday, two sets and a late one if the room held.
+    Thirty-one dollars a night and all the ginger ale I could drink. I did
+    <em>Cry Me a River</em> slow, and I did <em>The Shadow of Your Smile</em>
+    slower, and nobody listened to either one. Which is fine. You're not
+    furniture. But you're close. You're the thing between the furniture and the
+    talking.</p>
+  </main>
+</div>
+
+<figure class="bleed">
+  <img src="img/02_the_club.jpg" alt="The interior of an empty supper club at four in the morning, chairs stacked on tables, one work light, a red curtain behind an empty microphone stand">
+  <figcaption>The Blue Cassino, Pulaski Avenue &middot; after the last set</figcaption>
+</figure>
+
+<div class="wrap"><main>
+  <p>Sal Mangano owned the place. Sal owned a lot of places on paper, and none
+  of them in fact.</p>
+
+  <p>Two Christmases ago, he gave me a white fur coat.</p>
+
+  <p>I want to be honest about the coat, because everything else in this is
+  going to sound like an excuse. I knew what it was. You don't get given a white
+  fur by a man like Sal because he admired your phrasing. I knew. And I took it.
+  And I wore it. And when the girls at the club asked, I said my mother left it
+  to me.</p>
+
+  <p>My mother left me a rosary and a bad back, and that's the whole estate.</p>
+
+  <div class="rule"><span></span><span></span><span></span></div>
+
+  <p class="beat">Tonight, Sal got shot in the parking lot of his own club, at
+  ten past one in the morning.</p>
+
+  <p>I was in the car.</p>
+
+  <p>Not driving. Sitting. He'd gone back inside for something &mdash;
+  cigarettes, the float, God knows. And I was in the passenger seat of the
+  Lincoln with the heater going and the radio on low, and I had the coat across
+  my knees like a dog.</p>
+
+  <p>And two men came out of the dark the way men do in this city. Which is to
+  say, not fast. Not slow. Like they were going to ask you for a light.</p>
+
+  <p>I didn't see it. That's the thing nobody will believe. I <em>heard</em> it.
+  Three times. And the third one was further away, like he'd already gone down
+  and they wanted to be sure.</p>
+
+  <p>Then the door opened, and they put him in the back seat. Which I did not
+  expect. I thought they would leave him. But one of them said, not to me,
+  <em>she drives.</em> And the other one said, <em>she doesn't.</em> And they
+  took the keys, and they left. Both of them. On foot. Up Pulaski.</p>
+
+  <p>And I sat in a car with Sal Mangano bleeding into the upholstery behind me,
+  and the radio playing something with strings.</p>
+
+  <p>I sat there eleven minutes.</p>
+
+  <p>I've thought about that a lot, in this bathroom, tonight. Eleven minutes.</p>
+
+  <p>And in the eleventh minute, I reached back. And I went through his coat.
+  And I took the envelope out of the inside pocket. Four thousand, one hundred
+  dollars. And I got out of the car, and I put on the white fur, and I walked
+  twelve blocks to the Marquette, and I paid nine dollars for a room with a
+  bath.</p>
+</main></div>
+
+<figure class="bleed">
+  <img src="img/02_hotel_room.jpg" alt="A cheap hotel room at night, red neon bleeding through net curtains across a sagging bed">
+  <figcaption>Room six &middot; nine dollars &middot; a bath</figcaption>
+</figure>
+
+<div class="wrap"><main>
+  <p>You can't get blood out of white fur. I'll tell you that for free, in case
+  it ever comes up. There's a kind of person who'd know that already. I'm
+  apparently not that kind.</p>
+
+  <p>I ran the water, and I put the coat in the tub, and I worked at it with a
+  washcloth and a bar of hotel soap. And all I did was make a bigger, paler
+  thing. Something that used to be blood and is now something worse. The colour
+  of weak tea. In the shape of a man's hand, where he'd held my shoulder earlier
+  in the night and said, <em>Vera, honey. You're the only honest thing in this
+  building.</em></p>
+
+  <p>Which was a lie. He said it to everybody.</p>
+
+  <p>Nine minutes. Then cold. So I'd let it out, and start again. And start
+  again. And start again.</p>
+
+  <p>And somewhere around the fourth go, I stopped. And I sat down on the edge
+  of the tub, and I lit a cigarette. And I caught myself in the mirror over the
+  sink.</p>
+
+  <div class="rule"><span></span><span></span><span></span></div>
+
+  <p>And here is the part I am never going to say out loud to anyone. Which is
+  why I'm saying it now. To a wall of blue tile. In a residence hotel. At four
+  in the morning.</p>
+
+  <p>When I heard the third shot.</p>
+
+  <p class="beat red">I felt relief.</p>
+
+  <p>Not fear. Not grief. Not even surprise. Relief. The way you feel when a
+  dentist finally stops.</p>
+
+  <p>Twenty-two months of that man's hand on my shoulder, and his money in my
+  purse, and his wife's name never once said out loud. And three bangs in a
+  parking lot took it all off me. Like a coat.</p>
+
+  <div class="rule"><span></span><span></span><span></span></div>
+
+  <p>I'm thirty-four years old. I have four thousand one hundred dollars in an
+  envelope, and a ruined fur on the floor of a bathroom, and a voice that was
+  never going to get me out of this city on its own.</p>
+
+  <p>There's a Greyhound at six-forty that goes to Pittsburgh, and then
+  somewhere after that. I've got the ticket already. I bought it on the way
+  here, from a man behind glass who did not look up.</p>
+</main></div>
+
+<figure class="bleed">
+  <img src="img/03_the_terminal.jpg" alt="An almost empty bus terminal at dawn, a single bus idling outside the glass with its headlights on">
+  <figcaption>Six-forty to Pittsburgh &middot; and then somewhere after that</figcaption>
+</figure>
+
+<div class="wrap"><main>
+  <p>I'm going to finish this cigarette. And then I'm going to leave the coat
+  where it is. Right there on the tiles. Wet. Finished. Because a woman getting
+  on a bus in a white fur at dawn is a woman somebody remembers.</p>
+
+  <p>And I have spent twenty-two months being a thing men remember.</p>
+
+  <p>The water's gone cold again. I can hear it.</p>
+
+  <p class="beat">Nine minutes is not long enough to get anything clean. It's
+  just long enough to find out what won't come out.</p>
+</main></div>
+
+<div class="wrap">
+  <footer>
+    <h3>Colophon</h3>
+    <dl>
+      <dt>Story</dt><dd>Written for the photograph at the top of this page, which was supplied.</dd>
+      <dt>Voice</dt><dd>A synthesised performance &mdash; chosen for a natural drawl rather than a sultry one, because she is a person, not a character.</dd>
+      <dt>Score</dt><dd>Fender Rhodes, upright bass, brushes and a muted tenor that never resolves. It plays the first fifty seconds and the last ninety, and stays out of the way in between.</dd>
+      <dt>Room</dt><dd>A bath tap running into enamel, a tiled echo, one far-off siren. The tap stops when she stands up.</dd>
+      <dt>Print</dt><dd>The mix is band-limited to 11&nbsp;kHz with tape hiss and a soft squash, so it sits like a 1976 optical track rather than a podcast.</dd>
+      <dt>Plates</dt><dd>The club, the room and the terminal were generated with <code>gpt-image-2.6-flare</code>.</dd>
+    </dl>
+    <p>Vera Lusk, Sal Mangano, the Blue Cassino and the Hotel Marquette are
+    invented. Nothing here is a record of anything that happened.</p>
+  </footer>
+</div>
+
+</body>
+</html>

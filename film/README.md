@@ -179,7 +179,14 @@ moves and captions live in `shots.py`; glow positions in `light.py`.
 
 ---
 
-## Also in this directory: PORCHLIGHT (1974)
+## Also in this directory
+
+Two further independent shorts, made with the same studio approach but not
+with the same materials — each is built for its own year. A third piece,
+**NINE MINUTES OF HOT**, sits in `marquette/` and deliberately ignores the
+house style altogether.
+
+### PORCHLIGHT (1974)
 
 A second, independent short made with the same studio approach — see
 [`porchlight/README.md`](porchlight/README.md). **PORCHLIGHT** is a 2 min 34 s
@@ -196,3 +203,40 @@ carrier baked into it, and a single narrated voice-over.
 | `porchlight/PORCHLIGHT_screenplay.md` | full screenplay and feature treatment |
 | `porchlight/PRODUCTION.md` | the production bible |
 
+### NUMBER FOUR WITH A BULLET (1965)
+
+See [`shiloh/README.md`](shiloh/README.md). A 3 min 36 s 4:3 piece: a tone-deaf
+pageant runner-up breaks down on a dirt road and discovers that a hundred and
+sixty acres of field corn can sing in four-part harmony. She becomes its
+manager. The record goes to number four. Then it is October again.
+
+Built from twelve new illustrated plates (one of them a translation of a
+supplied reference frame), a 24-shot cut, a synthesised 1965 combo-band score
+whose four-part choir *is* the corn, fourteen narration takes, and a companion
+45. The print pass is four-colour offset litho — cyan, magenta, yellow and
+black on rotated screens, each slipped out of register — not the screen print
+of the two 1974 films.
+
+| file | what |
+| --- | --- |
+| `shiloh/release/number_four_with_a_bullet_master.mp4` | 1152x864 4:3 master, 3:36 |
+| `shiloh/release/number_four_with_a_bullet_web.mp4` | 912x684 light copy |
+| `shiloh/release/number_four_with_a_bullet_soundtrack.mp3` | score + narration |
+| `shiloh/release/HARVEST_MOON_BABY_the_Shiloh_Four_1965.mp3` | the 45, as a companion artefact |
+| `shiloh/SHILOH_screenplay.md` | full screenplay and feature treatment |
+| `shiloh/PRODUCTION.md` | the production bible |
+
+### NINE MINUTES OF HOT (1976)
+
+The odd one out. No render pipeline, no plate sequence, no print pass — a
+gritty prose short set in room six of the Hotel Marquette, built from a
+supplied photograph and three generated companions, read aloud over a sparse
+score. It is here because it was made here, not because it belongs to the
+studio method; nothing in `film/` imports from it and it imports from nothing.
+
+| file | what |
+| --- | --- |
+| `marquette/NINE_MINUTES_OF_HOT.md` | the story |
+| `marquette/release/nine_minutes_of_hot.mp3` | the reading, 5:49 |
+| `marquette/release/nine_minutes_of_hot.mp4` | the reading as picture, 1280x720 |
+| `marquette/page/` | a self-contained reading page |
