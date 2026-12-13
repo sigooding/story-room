@@ -5,3 +5,9 @@ out/
 # local python for rendering, not part of the film
 __pycache__/
 *.pyc
+
+# PORCHLIGHT renders: the frame cache is regenerable; the release cuts are kept
+porchlight/out/
+
+# local virtualenv for rendering
+.venv/

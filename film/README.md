@@ -176,3 +176,23 @@ moves and captions live in `shots.py`; glow positions in `light.py`.
   put the 4:3 picture on a bled ink matte (vertical adds a programme slug).
   Cropping the art to fill 16:9 turned the plates to mush at these camera
   heights, so the honest choice was to keep the framing intact.
+
+---
+
+## Also in this directory: PORCHLIGHT (1974)
+
+A second, independent short made with the same studio approach — see
+[`porchlight/README.md`](porchlight/README.md). **PORCHLIGHT** is a 2 min 34 s
+4:3 piece about a small-town resistance two years into a polite alien
+occupation, built from eleven new illustrated plates (two of them supplied as
+reference frames), a 24-shot cut, a synthesised score with the occupation's
+carrier baked into it, and a single narrated voice-over.
+
+| file | what |
+| --- | --- |
+| `porchlight/release/porchlight_master.mp4` | 1152×864 4:3 master, 2:34 |
+| `porchlight/release/porchlight_web.mp4` | 918×688 light copy |
+| `porchlight/release/porchlight_soundtrack.mp3` | score + narration |
+| `porchlight/PORCHLIGHT_screenplay.md` | full screenplay and feature treatment |
+| `porchlight/PRODUCTION.md` | the production bible |
+
