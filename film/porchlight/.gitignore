@@ -1,0 +1,11 @@
+# frame cache and intermediates — regenerate with export_ph.py
+out/frames/
+out/voice16/
+out/*.mp4
+out/*.jpg
+out/*.wav
+out/render.log
+
+__pycache__/
+*.pyc
+.venv/
