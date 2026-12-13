@@ -9,3 +9,4 @@ out/render.log
 __pycache__/
 *.pyc
 .venv/
+index.html
