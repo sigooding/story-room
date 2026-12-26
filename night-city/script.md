@@ -38,3 +38,8 @@
 | Ending | shot_10_morning_line.png | Done |
 
 Shot_01 (the walking-alone frame) was blocked earlier and has been dropped in favor of the puddle.
+
+## Update: city-only retries
+
+- Walking-alone frame: now `night-city/images/shot_01_empty_street.png`, an empty street with a yellow coat on a lamppost. Done.
+- Light ribbon and rooftop turntable: blocked by the content filter even with no people in the frame. Still missing.
