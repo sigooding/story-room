@@ -30,11 +30,11 @@
 | Intro puddle | shot_05_city_upside_down.png | Done |
 | Verse 1 | shot_02_live_in_shadows.png | Done |
 | Chorus sirens | shot_03_sirens_melody.png | Done |
-| Chorus ribbon | shot_06_light_as_ribbon.png | Blocked by filter, not generated |
+| Chorus ribbon | shot_06_light_ribbon_city.png | Done |
 | Concrete throne (not in the script yet) | shot_04_concrete_throne.png | Done, a spare for the shop-window or chorus beat |
 | Subway stage | shot_07_subway_stage.png | Done |
 | Against the crowd | shot_08_against_the_crowd.png | Done |
-| Rooftop turntable | shot_09_rooftop_turntable.png | Blocked by filter, not generated |
+| Rooftop turntable | shot_09_rooftop_city_spin.png | Done |
 | Ending | shot_10_morning_line.png | Done |
 
 Shot_01 (the walking-alone frame) was blocked earlier and has been dropped in favor of the puddle.
@@ -42,4 +42,7 @@ Shot_01 (the walking-alone frame) was blocked earlier and has been dropped in fa
 ## Update: city-only retries
 
 - Walking-alone frame: now `night-city/images/shot_01_empty_street.png`, an empty street with a yellow coat on a lamppost. Done.
-- Light ribbon and rooftop turntable: blocked by the content filter even with no people in the frame. Still missing.
+- Light ribbon: now `night-city/images/shot_06_light_ribbon_city.png`, glowing red and blue yarn strands strung between felt houses. Done.
+- Rooftop turntable: now `night-city/images/shot_09_rooftop_city_spin.png`, the city's lights spiraling around a round rooftop. Done.
+
+All planned stills are now generated.
