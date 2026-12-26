@@ -13,7 +13,7 @@
 
 **0:50–1:20 Chorus: "The sirens are my melody."** Red and blue light ribbons stream across the frame. She reaches out and they bend around her hand, as if she is playing them. (shot_03_sirens_melody, shot_06 ribbon, still pending)
 
-**1:20–1:50 Verse 2: "We have no need for your gold."** A shop window of gold coins. She walks away from the window, into a street where the light is warm. (shot_07 subway mirror is a close cousin; a street version still to be made)
+**1:20–1:50 Verse 2: "We have no need for your gold."** A shop window of gold coins. She walks away from the window, into a street where the light is warm. (shop-window still not made yet; the throne frame can stand in)
 
 **1:50–2:20 Chorus, second pass.** A subway platform becomes a stage. Her shadow repeats along the tiled walls, each copy dancing a different step. (shot_07_subway_stage)
 
@@ -31,7 +31,7 @@
 | Verse 1 | shot_02_live_in_shadows.png | Done |
 | Chorus sirens | shot_03_sirens_melody.png | Done |
 | Chorus ribbon | shot_06_light_as_ribbon.png | Blocked by filter, not generated |
-| Shop window | shot_04_concrete_throne.png | Done (used as the throne/window scene) |
+| Concrete throne (not in the script yet) | shot_04_concrete_throne.png | Done, a spare for the shop-window or chorus beat |
 | Subway stage | shot_07_subway_stage.png | Done |
 | Against the crowd | shot_08_against_the_crowd.png | Done |
 | Rooftop turntable | shot_09_rooftop_turntable.png | Blocked by filter, not generated |
